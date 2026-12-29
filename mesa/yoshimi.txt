@@ -1,0 +1,12 @@
+# part  volume  instrument of the banks of Yoshimi
+1 112 Bass/0006-Analogue Bass.xiz
+2 62 Rhodes/0041-Soft Rhodes.xiz
+3 84 Plucked/0034-Plucked String2.xiz
+4 89 Noises/0097-Frogs.xiz
+5 51 chip/0019-Alien_Chatter.xiz
+6 111 chip/0034-Bubbly.xiz
+7 108 chip/0024-Boink.xiz
+8 80 chip/0048-Glitch_in_the_Machine.xiz
+9 125 The_Mysterious_Bank/0131-radio.xiz
+10 118 The_Mysterious_Bank/0134-ufo_invasion.xiz
+11 127 The_Mysterious_Bank/0129-falling_stars.xiz

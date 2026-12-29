@@ -1,0 +1,80 @@
+---
+name: componer
+description: Componer, tocar y mezclar una pieza en la terminal con yml2mid, FluidSynth, Yoshimi, JACK y ecasound (carpeta mesa/). Usar cuando se pida música nueva, cambiar una pieza de mesa/obras, sacar la onda de una lista de canciones, o arreglar cómo suena, cómo está tocada o cómo está mezclada.
+---
+
+# Componer con la mesa
+
+La cadena es siempre esta. No se reemplaza por un programa propio que haga todo:
+
+    escribe.py -> yml2mid -> toque.py -> orquesta.py -> FluidSynth / Yoshimi / grabaciones
+               -> cinta.py -> ecasound (mezcla.sh) -> work/NOMBRE.flac
+
+    cd mesa && make && sh suena.sh NOMBRE BPM
+
+Un sintetizador propio vale si recibe MIDI por JACK y lo maneja yml2mid, como uno más.
+
+## Pasos
+
+1. **Escuchar la referencia, si hay.** Medir tempo, cuándo entra el grave, dónde está
+   el hueco, cómo termina. Se toma la idea, nunca las notas ni el audio.
+2. **Escribir** `obras/NOMBRE/escribe.py`: un árbol por pista, todos con el mismo
+   plan de secciones de 8 compases. Copiar `obras/dias` y cambiarla.
+3. **Repartir** en `obras/NOMBRE/reparto.py`: quién toca cada sección (`QUIEN`), el
+   tempo del conjunto (`TEMPO`) y los trucos de cinta (`CINTA`).
+4. **Generar, medir y hacer escuchar.** Guardar cada prueba con su número y no pisar
+   la que gustó. Decir siempre cuál es la que está sonando.
+
+## Qué se busca
+
+Discursivo, ameno y divertido. No hace falta que sea muy bailable: que tenga onda.
+
+- **Ideas claras.** Un motivo de un compás que se reconoce, no notas vagas. Pregunta,
+  un compás de silencio, respuesta con el mismo ritmo que cierra; la misma pregunta y
+  otro final. Cada sección, otra idea: no A y B con adornos.
+- **Respiro.** Nadie toca todo el tiempo, tampoco el bajo ni los platillos. Las
+  manos hablan en los silencios de la melodía.
+- **Cada 8 compases, 16 como mucho, entra algo y sale algo.** Un timbre que se queda
+  cansa: la pregunta la hace un instrumento, la respuesta otro, y la pareja cambia.
+- **Separarse y juntarse.** Dicen lo mismo y arrancan juntos; unos se apuran y otros
+  se frenan un 3 a 5 %, nota por nota, imperceptible; y vuelven a caer juntos,
+  exactos. El bombo y el bajo quedan firmes. Nunca a los saltos.
+- **Locuras con el tiempo**, sobre todo en el último compás antes de un cambio:
+  compases al revés, frenadas y arranques de cinta, repeticiones que se acortan, y el
+  tempo de todos que cae en el hueco y vuelve.
+
+- **Un bajo que baila:** sincopado, entre los bombos, cortado en seco, con salto a la
+  octava. El ritmo queda y se mueven las alturas. Entra temprano y deja huecos.
+- **Ruiditos de los bancos locos de Yoshimi**, en los huecos o justo antes de un cambio,
+  sin repetir en la sección siguiente. Eco y sala grande solo en los finales de frase.
+
+## Cómo se toca
+
+- **Velocity por debajo de 50, siempre, y más volumen.** Suave es más redondo. El
+  compresor queda puesto para que no baje la presión. El bajo, más suave todavía.
+- **Que toque alguien.** `toque.py` da a cada pista su lugar en el pulso, una mano que
+  se corre despacio en vez de temblar, frases que crecen y aflojan cada cuatro
+  compases, acordes apenas abiertos. Todas las notas parejas suena torpe.
+- **Dinámica de verdad** en la melodía. Si un timbre no la tiene, se cambia el timbre
+  (así se fue el clavicordio).
+
+## Cómo se mezcla
+
+- Cada parte a la misma sonoridad antes de juntarse, y **las figuras adentro del
+  conjunto**, no adelante: los grabados 2 dB más abajo y con más sala.
+- Seis stems, un bus en cuatro bandas y el limitador de pico real, a -10 LUFS. Todo
+  está en `mesa/CADENA.md`.
+- Afinar contra el bombo: si suena cerca de sol sostenido, un `la` choca; todo lo que
+  tiene altura baja un semitono (`transportar: -1`).
+
+## Antes de darla por buena
+
+- Dura lo que dice el plan. `escribe.py` falla si una pista no cierra.
+- `controles` en yml2mid: la capa más larga manda la cantidad de pasos. Si es más
+  larga que el motivo, lo alarga.
+- Las notas grabadas dicen su octava según quien las grabó: medir la altura de un
+  instrumento nuevo antes de usarlo.
+- Pico por debajo de -1 dB, sonoridad por sección, y que en mono no se pierda nada.
+- Después de tocar un programa en C, `make` sin errores: si falla, queda el viejo
+  sonando y no se nota.
+- Las grabaciones, las listas de otros y el audio bajado no se suben al repo.
