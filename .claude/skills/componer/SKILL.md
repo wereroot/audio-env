@@ -20,7 +20,7 @@ Un sintetizador propio vale si recibe MIDI por JACK y lo maneja yml2mid, como un
    el hueco, cómo termina. Se toma la idea, nunca las notas ni el audio.
 2. **Escribir** `obras/NOMBRE/escribe.py`: un árbol por pista, todos con el mismo
    plan de secciones de 8 compases. Copiar `obras/dias` y cambiarla.
-3. **Repartir** en `obras/NOMBRE/reparto.py`: quién toca cada sección (`QUIEN`), el
+3. **Elegir quién toca** en el árbol, con `programas` (la tabla `SUENA`), y en `obras/NOMBRE/reparto.py`: el
    tempo del conjunto (`TEMPO`) y los trucos de cinta (`CINTA`).
 4. **Generar, medir y hacer escuchar.** Guardar cada prueba con su número y no pisar
    la que gustó. Decir siempre cuál es la que está sonando.
@@ -29,18 +29,23 @@ Un sintetizador propio vale si recibe MIDI por JACK y lo maneja yml2mid, como un
 
 Discursivo, ameno y divertido. No hace falta que sea muy bailable: que tenga onda.
 
-- **Ideas claras.** Un motivo de un compás que se reconoce, no notas vagas. Pregunta,
-  un compás de silencio, respuesta con el mismo ritmo que cierra; la misma pregunta y
-  otro final. Cada sección, otra idea: no A y B con adornos.
+- **Frases, no células.** Nunca dos notas contra dos notas: aburre enseguida. Una frase
+  de dos compases que se pueda cantar ("popipi pipiooo"): corre, para en una nota larga,
+  arranca igual y se va para otro lado. Silencio. La respuesta tiene otra forma y vuelve
+  a casa. De la frase queda una cola. Si no se puede cantar, no es una frase.
 - **Respiro.** Nadie toca todo el tiempo, tampoco el bajo ni los platillos. Las
   manos hablan en los silencios de la melodía.
 - **Cada 8 compases, 16 como mucho, entra algo y sale algo.** Un timbre que se queda
   cansa: la pregunta la hace un instrumento, la respuesta otro, y la pareja cambia.
 - **Separarse y juntarse.** Dicen lo mismo y arrancan juntos; unos se apuran y otros
   se frenan un 3 a 5 %, nota por nota, imperceptible; y vuelven a caer juntos,
-  exactos. El bombo y el bajo quedan firmes. Nunca a los saltos.
+  exactos. El bombo y el bajo quedan firmes. Nunca a los saltos,
+  y pocas veces: dos en una pieza de cuatro minutos. Si es mucho lío, se vuelve a juntar.
+- **Leer la grabación más rápido o más lento** (los bancos `_rapida` y
+  `_lenta`, y `doble` o `mitad` en la cinta): al
+  doble queda chica y nerviosa, a la mitad enorme. La altura escrita y el pulso no cambian.
 - **Locuras con el tiempo**, sobre todo en el último compás antes de un cambio:
-  compases al revés, frenadas y arranques de cinta, repeticiones que se acortan, y el
+  compases al revés, frenadas y arranques de cinta, repeticiones que se acortan sobre el pulso, y el
   tempo de todos que cae en el hueco y vuelve.
 
 - **Un bajo que baila:** sincopado, entre los bombos, cortado en seco, con salto a la
@@ -61,7 +66,7 @@ Discursivo, ameno y divertido. No hace falta que sea muy bailable: que tenga ond
 ## Cómo se mezcla
 
 - Cada parte a la misma sonoridad antes de juntarse, y **las figuras adentro del
-  conjunto**, no adelante: los grabados 2 dB más abajo y con más sala.
+  conjunto**, no adelante: con más sala, y el nivel a oído.
 - Seis stems, un bus en cuatro bandas y el limitador de pico real, a -10 LUFS. Todo
   está en `mesa/CADENA.md`.
 - Afinar contra el bombo: si suena cerca de sol sostenido, un `la` choca; todo lo que

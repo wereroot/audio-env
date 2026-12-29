@@ -1,5 +1,6 @@
 """cinta.py NAME BPM: hands on the tape, before the mix. The list CINTA of obras/NAME/reparto.py says (bar, bars, what, stems):
-atras: that stretch backwards; frena: the reel stops; arranca: it starts from nothing; repite: its first quarter over and over, shorter each time.
+atras: that stretch backwards; frena: the reel stops; arranca: it starts from nothing; repite: its first beat over and over, always on the pulse: two beats, two halves, four quarters;
+doble: read twice as fast, and so twice; mitad: at half speed, so only its first half.
 What is moved keeps its place and its length, so the pulse is still there when it ends."""
 import sys,importlib.util,array
 from tiempo import mapa
@@ -11,13 +12,15 @@ for c,k,que,quienes in R.CINTA:
         with open(f'work/{n}.{x}.raw','r+b') as f:
             f.seek(a*8); s=array.array('f',f.read(L*8)); s.extend([0.]*(2*L-len(s))); o=array.array('f',bytes(8*L))
             if que=='repite':
-                lim=[]; z=L//(4*k); p=0
-                while p<L: lim.append((p,z)); p+=z; z=max(1500,z*3//4) if len(lim)>1 else z
+                lim=[]; p=0 # in sixteenths
+                for z in (4,4,2,2,1,1,1,1)*k: lim.append((int((at(4*c+p/4)-at(4*c))*48000),z)); p+=z
             j=0
             for i in range(L):
                 if que=='atras': y=L-1-i
                 elif que=='frena': u=i/L; y=L*(u-u*u/2)
                 elif que=='arranca': u=i/L; y=L*(.5+u*u/2)
+                elif que=='doble': y=2*i%(L-1)
+                elif que=='mitad': y=i/2
                 else:
                     if j+1<len(lim) and i>=lim[j+1][0]: j+=1
                     y=i-lim[j][0]
@@ -38,4 +41,16 @@ with open(f'work/{n}.envio.raw','wb') as f:
             with open(f'work/{n}.{x}.raw','rb') as g: g.seek(a*8); s=array.array('f',g.read(L*8))
             for i in range(len(s)): o[i]+=s[i]*min(1,(i//2)/480,(L-i//2)/2400)
         f.seek(a*8); f.write(o.tobytes())
+# the echo, every three sixteenths of the tempo that there is at that moment: it slows down with everybody and stays on the pulse
+with open(f'work/{n}.envio.raw','rb') as g, open(f'work/{n}.eco.raw','w+b') as f:
+    f.truncate(z)
+    for c,k,_ in R.ENVIO:
+        for m in range(4*k): # beat by beat, so that each one lands where it belongs
+            a,b=(int((at(4*c+m+x)+.4)*48000) for x in(0,1)); g.seek(a*8); s=array.array('f',g.read((b-a)*8))
+            for v in range(1,6):
+                p=int((at(4*c+m+.75*v)+.4)*48000)*8
+                if p+len(s)*4>z: break
+                f.seek(p); o=array.array('f',f.read(len(s)*4)); w=.62*.58**(v-1)
+                for i in range(len(s)): o[i]+=s[i]*w
+                f.seek(p); f.write(o.tobytes())
 print(len(R.ENVIO),'sends to the echo')

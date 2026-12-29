@@ -2,3 +2,5 @@ work/
 bata/bata.sf2
 obras/*/*.yml
 __pycache__/
+bancos/mesa.sf2
+bancos/yoshimi/

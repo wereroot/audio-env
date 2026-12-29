@@ -7,11 +7,11 @@ Todo queda en `work/`; `N` es el nombre de la obra.
 ```
  TESIS         obras/N/escribe.py ──► un YAML por pista ──► yml2mid ──► N.mid
                                                                          │
- QUIEN TOCA    obra.py ──► toque.py ──► orquesta.py ◄── reparto.py, tiempo.py
+ QUIEN TOCA    obra.py ──► toque.py ──► orquesta.py ◄── bancos/programas.py, tiempo.py
                (notas)     (la mano)        │
                       ┌──────────┬──────────┼───────────┬──────────┬──────────┐
  STEMS             bombo      batería      bajo       teclas    efectos    grabados
-                   FluidSynth FluidSynth   Yoshimi    Yoshimi   Yoshimi    VSCO 2
+                   FluidSynth FluidSynth   Yoshimi    Yoshimi   Yoshimi    FluidSynth
                       └──────────┴──────────┼───────────┴──────────┴──────────┘
                                          cinta.py ──► envío ──► eco y sala grande ─┐
                                            │                                       │
@@ -35,7 +35,8 @@ lista de notas: `comienzo duración altura velocity pista`, en segundos.
 
 - `toque.py`, la mano: el lugar de cada pista en el pulso, la frase de cuatro
   compases y el roce. **Ninguna nota pasa de 49 de velocity.**
-- `orquesta.py`: qué instrumento toca cada sección, según `reparto.py`. Aplica
+- `orquesta.py`: le da cada nota a quien la toca, según el número que el
+  árbol escribió en `programas`. Aplica
   también el tempo del conjunto (`TEMPO`), para que todos aflojen y vuelvan juntos.
 
 ## 3. Los stems
@@ -49,7 +50,7 @@ Se generan los seis a la vez, secos, en 48 kHz, estéreo y coma flotante.
 | bajo | Yoshimi, parte 1 | `N.bajo.raw` |
 | teclas | Yoshimi, partes 2 y 3 | `N.teclas.raw` |
 | efectos | Yoshimi, partes 4 a 11: ranas, marcianos, burbujas, radio | `N.efectos.raw` |
-| grabados | `grabados.c` con VSCO 2: marimba, arpa, cuerdas, maderas | `N.grabados.raw` |
+| grabados | FluidSynth con `bancos/mesa.sf2`: marimba, arpa, cuerdas, maderas | `N.grabados.raw` |
 
 Yoshimi corre sin ventana, en un servidor JACK propio con la placa `dummy` y en
 *freewheel*: no espera al reloj. `cinta.py` trabaja después, sobre los stems: así
@@ -72,16 +73,17 @@ antes del compresor**: así su umbral significa lo mismo en cualquier obra.
 | batería | -20 LUFS, con el bombo | 90 Hz | -20 dB, 2:1, 8 ms, 110 ms | 0,15 |
 | bajo | -20 LUFS, con las teclas, y 3 dB más | 30 Hz | -24 dB, 2,5:1, 25 ms, 180 ms | nada |
 | teclas | -20 LUFS, con el bajo | 130 Hz | -26 dB, 2:1, 20 ms, 250 ms | 0,6 |
-| grabados | -22 LUFS | 40 Hz | -26 dB, 2:1, 12 ms, 200 ms | 0,9 |
+| grabados | -19 LUFS | 40 Hz | -26 dB, 2:1, 12 ms, 200 ms | 0,9 |
 | efectos | -25 LUFS | 180 Hz | -28 dB, 3:1, 8 ms, 160 ms | 1 |
 | eco | con los grabados, 4 dB menos | 300 Hz, y arriba de 3800 Hz | nada | 0,25 fija |
 | sala grande | con los grabados, 7 dB menos | 350 Hz | nada | toda |
 
-El eco (`-etd`) cae cada tres semicorcheas, cinco veces. Ocho ruidos distintos salen con
+El eco lo arma `cinta.py`: cae cada tres semicorcheas, cinco veces, según el tempo de ese
+momento. Un retardo fijo se sale del pulso cuando el conjunto afloja. Ocho ruidos distintos salen con
 un volumen propio en `yoshimi.txt`, porque cada banco viene grabado a su manera.
 
 La sala es `PlateX2`, de CAPS; el número se multiplica por `SALA` (0,35). Los
-grabados van 2 dB abajo y con más sala: las figuras van adentro del conjunto.
+grabados llevan más sala, para que las figuras queden adentro del conjunto.
 
 ### El bus, por frecuencias
 

@@ -1,9 +1,9 @@
 """toque.py BPM < notes > notes: somebody plays them. Between obra.py and armar.py, on "start length pitch force track controls".
 Each track is a player with a place on the beat, a hand that wanders slowly instead of trembling, and a phrase that grows and lets go."""
 import sys,random,math
-q=60/float(sys.argv[1]); r=random.Random(11)
+q=60/float(sys.argv[1]); r=random.Random(11+int(__import__('os').environ.get('SEMILLA','0')))
 # track: (where it sits, ms; how far the hand wanders, ms; how much the phrase breathes; how often a weak note is only brushed)
-J=dict(ebm_bombo=(0,1,.05,0),ebm_caja=(7,2.5,.10,0),ebm_chapa=(-3,3,.22,.08),moto_mano=(5,6,.30,.16),ebm_bajo=(3,2,.14,0),can_pua=(-3,5,.26,0),moto_acorde=(9,5,.24,0),ebm_canto=(16,9,.35,0),ruido=(0,9,.2,0))
+J=dict(ebm_bombo=(0,1,.05,0),ebm_caja=(7,2.5,.10,0),ebm_chapa=(-3,3,.22,.08),moto_mano=(3,3,.30,.12),ebm_bajo=(3,2,.14,0),can_pua=(-3,5,.26,0),moto_acorde=(3,2.5,.24,0),ebm_canto=(16,9,.35,0),ruido=(0,9,.2,0))
 P={}
 for l in sys.stdin:
     s,d,p,v,t,*c=l.split(); P.setdefault(t,{}).setdefault(float(s),[]).append((int(p),float(d),float(v),c))
@@ -21,6 +21,6 @@ for t,G in P.items():
         for z,(p,d,v,c) in enumerate(sorted(G[s])):
             e=v*f*humor*(1+(.22 if frase>.15 else 0)*(p-medio)/ancho)*(.5 if roce else 1)*r.gauss(1,.035)
             if z and len(G[s])>1: e*=1.08 if z==len(G[s])-1 else .84 # the top of the chord sings, the middle does not
-            a=max(0,s+(pone+w+z*r.uniform(7,15))/1000); l=d*(1 if t in('ebm_bajo',) else r.uniform(.82,1.12)) if not roce else d*.6
+            a=max(0,s+(pone+w+z*r.uniform(2,6))/1000); l=d*(1 if t in('ebm_bajo',) else r.uniform(.82,1.12)) if not roce else d*.6
             o.append((a,l,p,max(4,min(49,e)),t,' '.join(c)))
 for x in sorted(o): print('%.4f %.4f %d %.1f %s %s'%x)

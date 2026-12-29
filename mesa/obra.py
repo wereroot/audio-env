@@ -1,16 +1,16 @@
-"""obra.py NAME BPM [SEED]: the trees of obras/NAME through yml2mid. Prints "start length pitch force track", in seconds, for armar.py.
+"""obra.py NAME BPM [SEED]: the trees of obras/NAME through yml2mid. Prints "start length pitch force track program", in seconds, for armar.py.
 YML2MID is the folder of yml2mid (~/yml2mid when it is not set)."""
 import sys,os,subprocess
 
 def lee(f):
-    """the notes of a MIDI file: (start, length, pitch, force, track, controls), in quarters"""
+    """the notes of a MIDI file: (start, length, pitch, force, track, program), in quarters"""
     b=open(f,'rb').read(); D=int.from_bytes(b[12:14],'big'); i=14; N=[]
     def vl(j):
         l=0
         while b[j]&128: l=l*128+(b[j]&127); j+=1
         return l*128+b[j],j+1
     while i<len(b):
-        L=int.from_bytes(b[i+4:i+8],'big'); j=i+8; e=j+L; t=run=0; on={}; nom=''; C=[]; M=[]
+        L=int.from_bytes(b[i+4:i+8],'big'); j=i+8; e=j+L; t=run=0; on={}; nom=''; G=[]; M=[]
         while j<e:
             x,j=vl(j); t+=x
             if b[j]&128: run=b[j]; j+=1
@@ -19,17 +19,13 @@ def lee(f):
                 if k==3: nom=b[j:j+l].decode()
                 j+=l; continue
             if run>=0xf0: l,j=vl(j); j+=l; continue
-            if run>>4 in(12,13): j+=1; continue
+            if run>>4==12: G.append((t,b[j])); j+=1; continue
+            if run>>4==13: j+=1; continue
             p,v=b[j],b[j+1]; j+=2
-            if run>>4==11: C.append((t,p,v)); continue
             if run>>4==9 and v: on.setdefault(p,[]).append((t,v))
             elif on.get(p): s,w=on[p].pop(0); M.append((s,t-s,p,w))
-        # a control holds from where it is until the next one of its number
-        for s,l,p,w in M:
-            c={}
-            for x,k,v in C:
-                if x<=s: c[k]=v
-            N.append((s/D,l/D,p,w,nom,' '.join(str(c[k]) for k in (1,74,5,71)) if c else ''))
+        # the program (which sound) holds until the next one
+        for s,l,p,w in M: N.append((s/D,l/D,p,w,nom,max((x for x in G if x[0]<=s),key=lambda x:x[0],default=(0,0))[1]))
         i=e
     return N
 
