@@ -8,7 +8,7 @@
 #
 # Every path from a channel to the bands goes through the same number of loops, so nothing arrives late. dB, from outside or obras/NAME/mesa.env:
 # faders BOMBO CAJA CHAPA MANOS BAJO TECLAS CUERDAS FIGURA EFECTOS ECODB LEJOS; how much of each insert is heard I_BOMBO ... I_EFECTOS; bands GRAVE MEDIOB MEDIOA AGUDO;
-# rooms LARGA CORTA; KIT all the drums, SALA how much room there is. EQ: the graphic equalizer of the whole, ten octaves from 31 Hz; mira.py says what it lacks. PLANA=1: no compressors
+# rooms LARGA CORTA; KIT all the drums, SALA how much room there is. EQ: the graphic equalizer of the whole, ten octaves from 31 Hz; mira.py says what it lacks. PLANA=1: no compressors. SUELTOS=1: no mix, each channel apart
 set -eu
 o=$1; export LADSPA_PATH="${LADSPA_PATH:-/usr/lib/ladspa}"; F=-f:f32_le,2,48000; nivel=${NIVEL:--10}; sala=${SALA:-0.35}; R='-f f32le -ar 48000 -ac 2'
 comp() { [ -n "${PLANA:-}" ] || python3 plug.py 5002091 "Attack threshold (G)=$1dB" "Ratio=$2" "Attack time (ms)=$3" "Release time (ms)=$4" "Knee (G)=-6dB" "Sidechain mode=1" "Sidechain reactivity (ms)=20"; }
@@ -22,6 +22,7 @@ C=; B21=; B22=; B23=; B24=; B31=; B32=
 # canal NAME LOOP GAIN BUS WET "insert" "filter and compressor" FADER LONG SHORT: LONG and SHORT, dB to each room; - is nothing
 # (ecasound takes effects for one chain at a time, and wants each loop named once for all the chains that read it, and once for all that write it)
 canal() {
+	[ -z "${SUELTOS:-}" ] || { ecasound -q -z:nodb -z:mixmode,sum -b:1024 -a:s,m $F -i:"$o.$1.raw" -a:s -eadb:$3 -a:m -eadb:$3 $6 -eadb:$5 -a:s,m $F -o:loop,2 -a:x -i:loop,2 $7 -eadb:$8 $F -o:"$o.$1.solo.raw" > "work/solo.$1.log" 2>&1 & return 0; }
 	v=$1; [ "$9" = - ] || v=$v,$1_larga; [ "${10}" = - ] || v=$v,$1_corta
 	C="$C -a:$1_seco,$1_moja $F -i:$(de $1) -a:$1_seco -eadb:$3 -a:$1_moja -eadb:$3 $6 -eadb:$5 -a:$1_seco,$1_moja $F -o:loop,$2 -a:$v -i:loop,$2 -a:$1 $7 -eadb:$8"
 	eval "B$4=\"\${B$4:+\$B$4,}$1\""
@@ -49,6 +50,7 @@ canal teclas   16 "$y" 23 "${I_TECLAS:--4}"   "-el:ChorusI,14,3.2,0.21,1,0,0.1" 
 canal cuerdas  17 "$g" 23 "${I_CUERDAS:--4}"  "-el:ChorusI,22,5,0.13,1,0,0.2 -el:PhaserII,0.05,0,0.6,0.7,0.2" "-efh:120 $(comp -26 2 20 250)" "${CUERDAS:-2}" -5 -
 canal figura   18 "$g" 24 "${I_FIGURA:--5}"   "-el:AutoFilter,1,0,900,0.5,0.7,0.35,0.12,0.4 -el:Saturate,2,6,0.15 -eadb:12" "-efh:70 $(comp -26 2 12 200)"     "${FIGURA:-3}"   -13 -8
 canal efectos  19 "$e" 24 "${I_EFECTOS:--6}"  "-el:PhaserII,0.3,0,0.9,0.9,0.5"                        "-efh:180 $(comp -28 3 8 160)"     "${EFECTOS:--5}" -8  -
+[ -z "${SUELTOS:-}" ] || { wait; exit 0; } # each channel in its own file, for dirige.sh
 for b in 21 22 23 24 31 32; do eval "C=\"\$C -a:\$B$b -o:loop,$b\""; done
 [ -z "${MUESTRA:-}" ] || { echo "$C"; exit; }
 ecasound -q -z:nodb -z:mixmode,sum -b:1024 $C \

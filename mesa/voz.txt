@@ -1,0 +1,8 @@
+VOZ 4         # dB: tu voz
+MUSICA -4     # dB: la música, para que la voz entre
+ECO -17       # dB: el delay, apenas
+SALA -13      # dB: la reverb
+MUDO 0        # 1 cierra el canal
+ENTRADA 65    # 0 a 80: el volumen del micrófono en la placa (al arrancar)
+REFUERZO 2    # 0 a 3: el refuerzo del micrófono (al arrancar)
+TONO 0       # semitonos: la voz más grave (-) o más aguda (+); 0 es tu voz

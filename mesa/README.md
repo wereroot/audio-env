@@ -18,6 +18,10 @@ rutea.py, bata/rutas.msh  midish reparte la batería por canales
 mezcla.sh                 la mesa: insertos, envíos, buses, cuatro bandas y el limitador, en ecasound (CADENA.md)
 mira.py                   cómo salió: ecualizador por Fourier, presión y valles, espectrograma
 suena.sh                  todo lo anterior, en orden
+canta.sh, fuentes/canta.c la voz en vivo arriba de un tema: delay, reverb y tono; perillas en voz.txt
+director.sh, dirige.sh    los músicos de `dirige` sueltos y en lazo: entran y salen en vivo, al compás
+oreja.py                  pasa la voz a texto, acá en la máquina, y obedece: "entra el bajo", "sale el bombo"
+voz.py, saca.py           corta las palabras de una grabación; saca las notas y el ritmo de algo cantado
 ```
 
 ## Usar
@@ -76,3 +80,16 @@ bancos/programas.py` los lista. `make` arma los dos bancos en cada máquina:
   apenas, nota por nota, y vuelven a caer juntas. El bombo y el bajo no se mueven.
 - **El bombo y el bajo afinados.** El bombo suena cerca de sol sostenido: las
   pistas con altura de `dias` bajan un semitono para no chocar con él.
+
+## Dirigir en vivo
+
+```
+make && sh director.sh 120                 # prepara a los músicos; 116 y 124 para mover el tempo
+VOZ_EN=carpeta COPIA=toma.s16 sh dirige.sh va &
+echo 'bombo 1' >> work/dir/orden           # entra al compás siguiente; 0 sale, +3 sube, "todo 1", "solo bajo", "tempo 124"
+python3 oreja.py MODELO_DE_WHISPER         # opcional: las órdenes, por el micrófono
+sh dirige.sh para
+```
+
+De la boca al oído pasan unos 13 ms. Una orden hablada tarda entre 5 y 10 segundos en entenderse, así que
+para algo exacto conviene escribirla. Pedir por el micrófono es un juego, no el centro del proyecto.

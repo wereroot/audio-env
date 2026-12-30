@@ -26,5 +26,6 @@ wait
 for x in bajo teclas efectos figura bombo caja chapa manos cuerdas; do [ -s "$o.$x.raw" ] || case $x in bajo|teclas|figura|bombo) echo "no sound in $x" >&2; exit 1;; *) head -c "$((sec * 384000))" /dev/zero > "$o.$x.raw";; esac; done
 python3 cinta.py "$n" "$bpm"
 KIT=$kitdb SALA=$sala sh mezcla.sh "$o"
+[ -z "${SUELTOS:-}" ] || exit 0
 ffmpeg -nostdin -v error -y -f f32le -ar 48000 -ac 2 -i "$o.fin.raw" -ar 48000 -ac 2 -f s16le "$o.s16" -c:a flac -sample_fmt s32 -bits_per_raw_sample 24 "$o.flac"
 echo "$o.s16: $(($(wc -c < "$o.s16") / 192000)) s"
