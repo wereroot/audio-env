@@ -7,9 +7,23 @@ V=os.path.expanduser(os.environ.get('MUESTRAS','~/samples'))+'/vsco2/'; PC=dict(
 # instrument: (folder, semitones to add to what the file says, seconds kept, release, attenuation dB, pan -500..500)
 I=dict(marimba=('Percussion/Marimba',0,2.2,.5,0,-125),arpa=('Strings/Harp',-12,4,.7,0,175),pviola=('Strings/Viola Section/pizz',0,1.6,.3,0,100),pviolin=('Strings/Solo Violin/Pizz',0,1.6,.3,1,-175),
  pbajo=('Strings/Solo Contrabass/Pizz',0,2,.12,0,0),clarinete=('Woodwinds/Clarinet/susLong',0,5,.12,4,-100),fagot=('Woodwinds/Bassoon/vib',0,5,.12,3,75),chelos=('Strings/Cello Section/susvib',0,5,.2,4,125),violas=('Strings/Viola Section/susvib',0,5,.25,6,-50))
+# No recording goes as it was made: each instrument has a small change of its own, and each key a little more or less of it. It is not to be noticed, it
+# is to be missed. k: the key. [0:a] in, no name out. The dry sound is always the greater part, so pitch and attack stay
+def cambia(g,k):
+    v=k*7%5; doble=lambda lado,w: f"asplit[a][b];[b]{lado}[c];[a][c]amix=inputs=2:weights='1 {w}':normalize=0"
+    return dict(
+     marimba=lambda: doble(f'highpass=f=700,afreqshift=shift={2+v}',.55),                     # the wood beats against a shifted self, like a bell not quite there
+     arpa=lambda: f'vibrato=f={.5+v*.11:.2f}:d=.22,'+doble('aphaser=speed=.35:decay=.6',.5),   # a record with the hole off centre
+     pviola=lambda: doble(f'highpass=f=250,tremolo=f={61+v*9}:d=.95,afreqshift=shift={3+v}',.6),   # the string buzzes against something loose
+     pviolin=lambda: f"aecho=.9:.8:{'|'.join(f'{1500*m/(440*2**((k-69)/12)):.3f}' for m in(1,2,3))}:.4|.28|.2,vibrato=f=6:d=.03", # a tube tuned a fifth below
+     pbajo=lambda: 'volume=8dB,asoftclip=type=atan:param=1.4,'+doble(f'highpass=f=120,afreqshift=shift={.6+v*.2:.1f}',.5), # wood, a little hot, that turns slowly
+     clarinete=lambda: doble(f'tremolo=f={9+v}:d=.8,bandpass=f=1500:t=h:w=1800',.7),              # the tongue flutters far inside
+     fagot=lambda: doble(f'tremolo=f={27+v*2}:d=.9,lowpass=f=1800',.55),                      # a growl under the breath
+     chelos=lambda: f'vibrato=f={.4+v*.07:.2f}:d=.4,'+doble('acrusher=mode=log:bits=7:samples=5:mix=1,bandpass=f=900:t=h:w=900',.3), # tape that drags
+     violas=lambda: doble(f'afreqshift=shift=-{1.2+v*.4:.1f},highpass=f=900,tremolo=f={5+v*.5}:d=.6',.6))[g]()  # a second bow, a hair flat, that trembles
 def lee(x):
     g,p,key,lay=x; sec=I[g][2]
-    a=array.array('f',subprocess.run(['ffmpeg','-nostdin','-v','error','-i',p,'-ac','1','-ar',str(R),'-f','f32le','-'],capture_output=True,check=True).stdout)
+    a=array.array('f',subprocess.run(['ffmpeg','-nostdin','-v','error','-i',p,'-ac','1','-ar',str(R),*([] if os.environ.get('CRUDO') else ['-filter_complex',f'[0:a]aresample={R},aformat=channel_layouts=mono,'+cambia(g,key)]),'-f','f32le','-'],capture_output=True,check=True).stdout)
     pk=max(map(abs,a)); st=max(0,next(i for i,v in enumerate(a) if abs(v)>pk*.06)-240); a=a[st:st+int(sec*R)]
     w=min(R//4,len(a)//2); niv=max(sum(v*v for v in a[i:i+w])/w for i in range(0,max(1,len(a)-w),w//2))**.5
     # tuning: the period that repeats best within a semitone and a bit of the written one
