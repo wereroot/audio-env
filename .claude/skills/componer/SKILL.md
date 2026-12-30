@@ -33,6 +33,13 @@ Discursivo, ameno y divertido. No hace falta que sea muy bailable: que tenga ond
   de dos compases que se pueda cantar ("popipi pipiooo"): corre, para en una nota larga,
   arranca igual y se va para otro lado. Silencio. La respuesta tiene otra forma y vuelve
   a casa. De la frase queda una cola. Si no se puede cantar, no es una frase.
+- **Pocos ruidos.** Uno por sección como mucho, en algunas ninguno, atrás y sin eco. Si
+  están todo el tiempo distraen y se pierde la sorpresa.
+- **Tranquilo pero con groove.** Cuando ya suena bien, complejo pero atractivo, dejarlo
+  como un cuadro, entre 30 segundos y un minuto, y pasar a otra cosa sin que se note.
+  Que cambie un instrumento por vez: si cambian todos juntos queda ecléctico.
+- **Nada como se grabó.** Cada sonido grabado lleva un cambio chico y propio, que no
+  llama la atención.
 - **Respiro.** Nadie toca todo el tiempo, tampoco el bajo ni los platillos. Las
   manos hablan en los silencios de la melodía.
 - **Cada 8 compases, 16 como mucho, entra algo y sale algo.** Un timbre que se queda
