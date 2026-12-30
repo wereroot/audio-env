@@ -13,7 +13,7 @@ cierra() { # politely, and after two seconds not
 }
 trap 'cierra; rm -rf "$W"' EXIT; trap 'exit 1' INT TERM HUP
 # JACK remembers eight server names and never forgets the dead ones: the names are few and used again, one for each that runs at the same time
-mkdir -p work; for k in 1 2 3 4 5; do exec 8> "work/jack.$k.lock"; flock -n 8 && break; done; export JACK_DEFAULT_SERVER=mesa_$k
+mkdir -p work; for k in 1 2 3 4 5 6 7; do exec 8> "work/jack.$k.lock"; flock -n 8 && break; done; export JACK_DEFAULT_SERVER=mesa_$k
 for v in 1 2 3; do
 	jackd -r -n "$JACK_DEFAULT_SERVER" -d dummy -r 48000 -p 512 -w "${ESPERA:-2000}" > "$W/jack.log" 2>&1 8>&- & j=$!
 	i=0; until jack_lsp > /dev/null 2>&1 || [ $i -ge 40 ]; do i=$((i + 1)); sleep .25; done # the server is there when it answers
