@@ -1,0 +1,85 @@
+# moto_acorde.yml: written by escribe.py; the plan is the same in every track
+nombre: 'moto_acorde'
+complementos: 'enchufes.py'
+base: &base
+  BPMs: [ 122 ]
+  programas: [ 0 ]
+  metro: 4/4
+  letras: [ '-' ]
+  registro: [57, 60, 62, 64, 67, 69, 72]
+  transportar: -1
+  alturas: [1]
+  duraciones: [1]
+  dinamicas: [0]
+  fluctuar: { dinamicas: 0.05 }
+unidades:
+  calla: { <<: *base, duraciones: [4], dinamicas: [0.0] }
+  llega0__teclas: { <<: *base, alturas: [1, 2, 2, 2, 3, 1], duraciones: [0.5, 0.25, 0.75, 0.25, 0.25, 2.0], dinamicas: [0.258, 0.181, 0.215, 0.181, 0.206, 0.275], voces: [[0],[2]], programas: [2] }
+  llega1__teclas: { <<: *base, alturas: [1, 2, 2, 3, 2, 2, 1], duraciones: [0.5, 0.25, 0.5, 0.25, 0.5, 0.5, 1.5], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], voces: [[0],[2]], programas: [2] }
+  llega2__teclas: { <<: *base, alturas: [3, 3, 2, 1, 2, 1], duraciones: [0.25, 0.25, 0.5, 0.5, 0.5, 2.0], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], voces: [[0],[2]], programas: [2] }
+  llega3__teclas: { <<: *base, alturas: [1, 2, 1], duraciones: [0.75, 0.25, 3.0], dinamicas: [0.0, 0.0, 0.0], voces: [[0],[2]], programas: [2] }
+  llega4__teclas: { <<: *base, alturas: [1, 2, 2, 2, 3, 1], duraciones: [0.5, 0.25, 0.75, 0.25, 0.25, 2.0], dinamicas: [0.258, 0.181, 0.215, 0.181, 0.206, 0.275], voces: [[0],[2]], programas: [2] }
+  llega5__teclas: { <<: *base, alturas: [1, 2, 2, 3, 2, 2, 1], duraciones: [0.5, 0.25, 0.5, 0.25, 0.5, 0.5, 1.5], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], voces: [[0],[2]], programas: [2] }
+  llega6__teclas: { <<: *base, alturas: [3, 3, 2, 1, 2, 1], duraciones: [0.25, 0.25, 0.5, 0.5, 0.5, 2.0], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], voces: [[0],[2]], programas: [2] }
+  llega7__teclas: { <<: *base, alturas: [1, 2, 1], duraciones: [0.75, 0.25, 3.0], dinamicas: [0.215, 0.181, 0.241], voces: [[0],[2]], programas: [2] }
+  golpe__pviola_lenta: { <<: *base, alturas: [1, 2, 1], duraciones: [0.75, 0.75, 2.5], dinamicas: [0.0, 0.189, 0.0], voces: [[0],[2],[4]], programas: [30] }
+  dos__pviola_lenta: { <<: *base, alturas: [1, 3, 1, 2], duraciones: [0.5, 1, 0.75, 1.75], dinamicas: [0.0, 0.198, 0.0, 0.163], voces: [[0],[2],[4]], programas: [30] }
+  gira0__teclas: { <<: *base, alturas: [1, 2, 2, 2, 3, 1], duraciones: [0.5002, 0.2501, 0.7511, 0.2504, 0.2506, 2.0071], dinamicas: [0.258, 0.181, 0.215, 0.181, 0.206, 0.275], voces: [[0],[2]], programas: [2] }
+  gira1__teclas: { <<: *base, alturas: [1, 2, 2, 3, 2, 2, 1], duraciones: [0.5025, 0.2513, 0.5029, 0.2516, 0.5033, 0.5035, 1.512], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], voces: [[0],[2]], programas: [2] }
+  gira2__teclas: { <<: *base, alturas: [3, 3, 2, 1, 2, 1], duraciones: [0.2522, 0.2523, 0.5046, 0.5048, 0.5051, 2.0216], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], voces: [[0],[2]], programas: [2] }
+  gira3__teclas: { <<: *base, alturas: [1, 2, 1], duraciones: [0.7586, 0.2529, 3.0363], dinamicas: [0.0, 0.0, 0.0], voces: [[0],[2]], programas: [2] }
+  gira4__teclas: { <<: *base, alturas: [1, 2, 2, 2, 3, 1], duraciones: [0.5061, 0.2531, 0.7591, 0.2531, 0.253, 2.0234], dinamicas: [0.258, 0.181, 0.215, 0.181, 0.206, 0.275], voces: [[0],[2]], programas: [2] }
+  gira5__teclas: { <<: *base, alturas: [1, 2, 2, 3, 2, 2, 1], duraciones: [0.5056, 0.2528, 0.5054, 0.2527, 0.5051, 0.5051, 1.5139], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], voces: [[0],[2]], programas: [2] }
+  gira6__teclas: { <<: *base, alturas: [3, 3, 2, 1, 2, 1], duraciones: [0.2521, 0.2521, 0.504, 0.5038, 0.5035, 2.0116], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], voces: [[0],[2]], programas: [2] }
+  gira7__teclas: { <<: *base, alturas: [1, 2, 1], duraciones: [0.7532, 0.2509, 3.0054], dinamicas: [0.215, 0.181, 0.241], voces: [[0],[2]], programas: [2] }
+  gira8__arpa: { <<: *base, alturas: [1, 2, 2, 2, 3, 1], duraciones: [0.4998, 0.2499, 0.7489, 0.2496, 0.2494, 1.9929], dinamicas: [0.258, 0.181, 0.215, 0.181, 0.206, 0.275], voces: [[0],[2]], programas: [24] }
+  gira9__arpa: { <<: *base, alturas: [1, 2, 2, 3, 2, 2, 1], duraciones: [0.4975, 0.2487, 0.4971, 0.2484, 0.4967, 0.4965, 1.488], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], voces: [[0],[2]], programas: [24] }
+  gira10__arpa: { <<: *base, alturas: [3, 3, 2, 1, 2, 1], duraciones: [0.2478, 0.2477, 0.4954, 0.4952, 0.4949, 1.9784], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], voces: [[0],[2]], programas: [24] }
+  gira11__arpa: { <<: *base, alturas: [1, 2, 1], duraciones: [0.7414, 0.2471, 2.9637], dinamicas: [0.0, 0.0, 0.0], voces: [[0],[2]], programas: [24] }
+  gira12__arpa: { <<: *base, alturas: [1, 2, 2, 2, 3, 1], duraciones: [0.4939, 0.2469, 0.7409, 0.2469, 0.247, 1.9766], dinamicas: [0.258, 0.181, 0.215, 0.181, 0.206, 0.275], voces: [[0],[2]], programas: [24] }
+  gira13__arpa: { <<: *base, alturas: [1, 2, 2, 3, 2, 2, 1], duraciones: [0.4944, 0.2472, 0.4946, 0.2473, 0.4949, 0.4949, 1.4861], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], voces: [[0],[2]], programas: [24] }
+  gira14__arpa: { <<: *base, alturas: [3, 3, 2, 1, 2, 1], duraciones: [0.2479, 0.2479, 0.496, 0.4962, 0.4965, 1.9884], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], voces: [[0],[2]], programas: [24] }
+  gira15__arpa: { <<: *base, alturas: [1, 2, 1], duraciones: [0.7468, 0.2491, 2.9946], dinamicas: [0.215, 0.181, 0.241], voces: [[0],[2]], programas: [24] }
+  queda_a__teclas: { <<: *base, alturas: [2, 1], duraciones: [3, 1], dinamicas: [0.172, 0.0], voces: [[0],[2],[4]], programas: [2] }
+  dos__teclas: { <<: *base, alturas: [1, 3, 1, 2], duraciones: [0.5, 1, 0.75, 1.75], dinamicas: [0.0, 0.198, 0.0, 0.163], voces: [[0],[2],[4]], programas: [2] }
+  queda_a__violas: { <<: *base, alturas: [2, 1], duraciones: [3, 1], dinamicas: [0.172, 0.0], voces: [[0],[2],[4]], programas: [52] }
+  motor0__teclas: { <<: *base, alturas: [1, 2, 2, 2, 3, 1], duraciones: [0.5, 0.25, 0.75, 0.25, 0.25, 2.0], dinamicas: [0.258, 0.181, 0.215, 0.181, 0.206, 0.275], voces: [[0],[2]], programas: [2] }
+  motor1__teclas: { <<: *base, alturas: [1, 2, 2, 3, 2, 2, 1], duraciones: [0.5, 0.25, 0.5, 0.25, 0.5, 0.5, 1.5], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], voces: [[0],[2]], programas: [2] }
+  motor2__teclas: { <<: *base, alturas: [3, 3, 2, 1, 2, 1], duraciones: [0.25, 0.25, 0.5, 0.5, 0.5, 2.0], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], voces: [[0],[2]], programas: [2] }
+  motor3__teclas: { <<: *base, alturas: [1, 2, 1], duraciones: [0.75, 0.25, 3.0], dinamicas: [0.0, 0.0, 0.0], voces: [[0],[2]], programas: [2] }
+  motor4__teclas: { <<: *base, alturas: [1, 2, 2, 2, 3, 1], duraciones: [0.5, 0.25, 0.75, 0.25, 0.25, 2.0], dinamicas: [0.258, 0.181, 0.215, 0.181, 0.206, 0.275], voces: [[0],[2]], programas: [2] }
+  motor5__teclas: { <<: *base, alturas: [1, 2, 2, 3, 2, 2, 1], duraciones: [0.5, 0.25, 0.5, 0.25, 0.5, 0.5, 1.5], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], voces: [[0],[2]], programas: [2] }
+  motor6__teclas: { <<: *base, alturas: [3, 3, 2, 1, 2, 1], duraciones: [0.25, 0.25, 0.5, 0.5, 0.5, 2.0], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], voces: [[0],[2]], programas: [2] }
+  motor7__teclas: { <<: *base, alturas: [1, 2, 1], duraciones: [0.75, 0.25, 3.0], dinamicas: [0.215, 0.181, 0.241], voces: [[0],[2]], programas: [2] }
+  queda_a__chelos: { <<: *base, alturas: [2, 1], duraciones: [3, 1], dinamicas: [0.172, 0.0], voces: [[0],[2],[4]], programas: [48], transportar: -13 }
+  dos__chelos: { <<: *base, alturas: [1, 3, 1, 2], duraciones: [0.5, 1, 0.75, 1.75], dinamicas: [0.0, 0.198, 0.0, 0.163], voces: [[0],[2],[4]], programas: [48], transportar: -13 }
+  insiste0__teclas: { <<: *base, alturas: [1, 2, 2, 2, 3, 1], duraciones: [0.5003, 0.2504, 0.752, 0.251, 0.2511, 2.0135], dinamicas: [0.258, 0.181, 0.215, 0.181, 0.206, 0.275], voces: [[0],[2]], programas: [2] }
+  insiste1__teclas: { <<: *base, alturas: [1, 2, 2, 3, 2, 2, 1], duraciones: [0.5046, 0.2524, 0.5051, 0.2526, 0.5056, 0.5058, 1.5181], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], voces: [[0],[2]], programas: [2] }
+  insiste2__teclas: { <<: *base, alturas: [3, 3, 2, 1, 2, 1], duraciones: [0.2531, 0.253, 0.5061, 0.5059, 0.5058, 2.0203], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], voces: [[0],[2]], programas: [2] }
+  insiste3__teclas: { <<: *base, alturas: [1, 2, 1], duraciones: [0.756, 0.2518, 3.0105], dinamicas: [0.0, 0.0, 0.0], voces: [[0],[2]], programas: [2] }
+  insiste4__teclas: { <<: *base, alturas: [1, 2, 2, 2, 3, 1], duraciones: [0.4997, 0.2496, 0.748, 0.249, 0.2489, 1.9865], dinamicas: [0.258, 0.181, 0.215, 0.181, 0.206, 0.275], voces: [[0],[2]], programas: [2] }
+  insiste5__teclas: { <<: *base, alturas: [1, 2, 2, 3, 2, 2, 1], duraciones: [0.4954, 0.2476, 0.4949, 0.2474, 0.4944, 0.4942, 1.4819], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], voces: [[0],[2]], programas: [2] }
+  insiste6__teclas: { <<: *base, alturas: [3, 3, 2, 1, 2, 1], duraciones: [0.2469, 0.247, 0.4939, 0.4941, 0.4942, 1.9797], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], voces: [[0],[2]], programas: [2] }
+  insiste7__teclas: { <<: *base, alturas: [1, 2, 1], duraciones: [0.744, 0.2482, 2.9895], dinamicas: [0.215, 0.181, 0.241], voces: [[0],[2]], programas: [2] }
+  golpe__teclas: { <<: *base, alturas: [1, 2, 1], duraciones: [0.75, 0.75, 2.5], dinamicas: [0.0, 0.189, 0.0], voces: [[0],[2],[4]], programas: [2] }
+  s_puerta: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [calla, calla, calla, calla, calla, calla, calla, calla] }
+  s_asoma: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [calla, calla, calla, calla, calla, calla, calla, calla] }
+  s_entra: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [calla, calla, calla, calla, calla, calla, calla, calla] }
+  s_llega: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [llega0__teclas, llega1__teclas, llega2__teclas, llega3__teclas, llega4__teclas, llega5__teclas, llega6__teclas, llega7__teclas] }
+  s_camina: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [golpe__pviola_lenta, calla, golpe__pviola_lenta, calla, dos__pviola_lenta, calla, golpe__pviola_lenta, dos__pviola_lenta] }
+  s_gira: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [gira0__teclas, gira1__teclas, gira2__teclas, gira3__teclas, gira4__teclas, gira5__teclas, gira6__teclas, gira7__teclas] }
+  s_corre: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [gira8__arpa, gira9__arpa, gira10__arpa, gira11__arpa, gira12__arpa, gira13__arpa, gira14__arpa, gira15__arpa] }
+  s_contesta: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [queda_a__teclas, calla, queda_a__teclas, calla, dos__teclas, dos__teclas, queda_a__teclas, calla] }
+  s_hueco: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [calla, calla, queda_a__violas, calla, calla, calla, queda_a__violas, calla] }
+  s_espera: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [calla, calla, calla, calla, calla, calla, calla, calla] }
+  s_vuelve: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [calla, calla, calla, calla, calla, calla, calla, calla] }
+  s_motor: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [motor0__teclas, motor1__teclas, motor2__teclas, motor3__teclas, motor4__teclas, motor5__teclas, motor6__teclas, motor7__teclas] }
+  s_cruza: { registro: [57, 59, 62, 64, 67, 69, 74], forma: [queda_a__chelos, dos__chelos, queda_a__chelos, dos__chelos, queda_a__chelos, dos__chelos, queda_a__chelos, dos__chelos] }
+  s_insiste: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [insiste0__teclas, insiste1__teclas, insiste2__teclas, insiste3__teclas, insiste4__teclas, insiste5__teclas, insiste6__teclas, insiste7__teclas] }
+  s_afloja: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [golpe__teclas, calla, calla, calla, golpe__teclas, calla, calla, calla] }
+  s_queda: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [calla, calla, calla, calla, calla, calla, calla, calla] }
+  planteo: { forma: [s_puerta, s_asoma, s_entra, s_llega] }
+  cuerpo: { forma: [s_camina, s_gira, s_corre, s_contesta] }
+  hueco_y_vuelta: { forma: [s_hueco, s_espera, s_vuelve, s_motor] }
+  salida: { forma: [s_cruza, s_insiste, s_afloja, s_queda] }
+forma: [ planteo, cuerpo, hueco_y_vuelta, salida ]

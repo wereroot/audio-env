@@ -1,0 +1,39 @@
+# ebm_chapa.yml: written by escribe.py; the plan is the same in every track
+nombre: 'ebm_chapa'
+complementos: 'enchufes.py'
+base: &base
+  BPMs: [ 122 ]
+  programas: [ 0 ]
+  metro: 4/4
+  letras: [ '-' ]
+  registro: [42]
+  alturas: [1]
+  duraciones: [1]
+  dinamicas: [0]
+  fluctuar: { dinamicas: 0.05 }
+unidades:
+  sola: { <<: *base, duraciones: [0.5], dinamicas: [0.0, 0.215, 0.0, 0.0, 0.0, 0.181, 0.0, 0.0] }
+  contra: { <<: *base, duraciones: [0.5], dinamicas: [0.0, 0.258, 0.0, 0.241, 0.0, 0.258, 0.0, 0.249] }
+  fina: { <<: *base, duraciones: [0.25], dinamicas: [0.086, 0.052, 0.249, 0.069, 0.103, 0.052, 0.232, 0.129, 0.086, 0.06, 0.249, 0.052, 0.112, 0.069, 0.232, 0.086] }
+  calla: { <<: *base, duraciones: [4], dinamicas: [0.0] }
+  s_puerta: { forma: [sola, sola, sola, sola, sola, sola, sola, sola] }
+  s_asoma: { forma: [sola, sola, sola, sola, sola, sola, contra, contra] }
+  s_entra: { forma: [calla, calla, calla, calla, contra, contra, contra, contra] }
+  s_llega: { forma: [contra, contra, contra, calla, contra, contra, contra, calla] }
+  s_camina: { forma: [calla, calla, contra, contra, contra, contra, contra, contra] }
+  s_gira: { forma: [contra, contra, contra, calla, contra, contra, contra, calla] }
+  s_corre: { forma: [fina, fina, fina, calla, fina, fina, fina, calla] }
+  s_contesta: { forma: [fina, fina, fina, fina, sola, sola, sola, sola] }
+  s_hueco: { forma: [calla, calla, calla, calla, sola, sola, sola, sola] }
+  s_espera: { forma: [sola, sola, sola, sola, sola, sola, sola, sola] }
+  s_vuelve: { forma: [contra, contra, contra, calla, contra, contra, contra, calla] }
+  s_motor: { forma: [fina, fina, fina, calla, fina, fina, fina, calla] }
+  s_cruza: { forma: [calla, calla, calla, calla, contra, contra, contra, contra] }
+  s_insiste: { forma: [fina, fina, fina, calla, calla, fina, fina, fina] }
+  s_afloja: { forma: [contra, contra, contra, contra, sola, sola, sola, sola] }
+  s_queda: { forma: [sola, sola, sola, sola, sola, sola, sola, sola] }
+  planteo: { forma: [s_puerta, s_asoma, s_entra, s_llega] }
+  cuerpo: { forma: [s_camina, s_gira, s_corre, s_contesta] }
+  hueco_y_vuelta: { forma: [s_hueco, s_espera, s_vuelve, s_motor] }
+  salida: { forma: [s_cruza, s_insiste, s_afloja, s_queda] }
+forma: [ planteo, cuerpo, hueco_y_vuelta, salida ]

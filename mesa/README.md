@@ -36,6 +36,9 @@ frases, los timbres y los trucos de cinta; la forma, la base y el tema quedan.
 Para dejarla sola, sin que se repita: `TOMAS=carpeta sh sola.sh dias 122`. Mientras
 suena una vuelta arma la siguiente y las guarda. `sh sola.sh para` la termina.
 
+Las vueltas elegidas están en texto, con sus árboles y todas sus notas, en
+`obras/dias/vueltas/`. Una pesa 300 KB, y de ahí sale todo el sonido otra vez.
+
 ## Los bancos
 
 El árbol elige el sonido con su número (`programas: [ 20 ]`); `python3
