@@ -74,8 +74,14 @@ Discursivo, ameno y divertido. No hace falta que sea muy bailable: que tenga ond
 
 - Cada parte a la misma sonoridad antes de juntarse, y **las figuras adentro del
   conjunto**, no adelante: con más sala, y el nivel a oído.
-- Seis stems, un bus en cuatro bandas y el limitador de pico real, a -10 LUFS. Todo
+- **Un canal para cada uno**: bombo, caja, chapa, manos, bajo, teclas, cuerdas, figura y
+  efectos. midish reparte la batería. Lo que va adelante lleva un inserto propio que lo
+  modifica un poco, con seco y mojado; las salas se comparten por envíos; hay buses. Todo
   está en `mesa/CADENA.md`.
+- **El bombo mueve a los demás**: comprime el bajo, los pads y la melodía, que ceden y vuelven.
+- **Se mira siempre** con `python3 mira.py NOMBRE BPM`: la presión pareja, sin valles, salvo
+  los que se escriben en `VALLES`. A -10 LUFS, con limitador de pico real.
+- Pads apenas atrás y con su sala larga.
 - Afinar contra el bombo: si suena cerca de sol sostenido, un `la` choca; todo lo que
   tiene altura baja un semitono (`transportar: -1`).
 
@@ -90,3 +96,11 @@ Discursivo, ameno y divertido. No hace falta que sea muy bailable: que tenga ond
 - Después de tocar un programa en C, `make` sin errores: si falla, queda el viejo
   sonando y no se nota.
 - Las grabaciones, las listas de otros y el audio bajado no se suben al repo.
+
+## Armonía que gustó (`obras/menor`)
+
+- Menor sencillo, cuatro acordes, **sin sensible y sin dirección obligada**. `i iv III iv`, casi
+  pentatónico; `i iv iv i` es menos obvio que `i v`. El quinto, si aparece, es menor.
+- Dos o tres progresiones que hacen ABBA y BCBA, en el ritmo armónico y en la forma grande.
+- **Dos o tres tónicas posibles a la vez**: el que era cuarto se escucha después como segundo de
+  otro tono. Se logra cambiando el bajo de casa y dejando la melodía. Ambiguo, sin llegar a Debussy.

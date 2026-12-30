@@ -14,14 +14,16 @@ armar.py, fuentes/gran.c  la batería y los instrumentos grabados, con FluidSynt
 yoshimi.sh, yoshimi.txt   bajo, teclas y ruidos, con Yoshimi por JACK
 bancos/                   nuestros bancos, el de Yoshimi y el de FluidSynth
 cinta.py                  compases al revés, frenadas, arranques y el envío al eco
-mezcla.sh                 seis stems, ecos, cuatro bandas y el limitador, en ecasound (CADENA.md)
+rutea.py, bata/rutas.msh  midish reparte la batería por canales
+mezcla.sh                 la mesa: insertos, envíos, buses, cuatro bandas y el limitador, en ecasound (CADENA.md)
+mira.py                   cómo salió: ecualizador por Fourier, presión y valles, espectrograma
 suena.sh                  todo lo anterior, en orden
 ```
 
 ## Usar
 
 Hace falta `ffmpeg`, `gawk`, `python3`, un compilador de C, `ecasound`, `jackd`,
-`yoshimi`, FluidSynth y ALSA con sus cabeceras, los plugins LADSPA de LSP y de
+`yoshimi`, `midish`, FluidSynth y ALSA con sus cabeceras, los plugins LADSPA de LSP y de
 CAPS, y `yml2mid` con su `.venv`.
 
 ```

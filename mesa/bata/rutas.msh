@@ -1,0 +1,10 @@
+# rutas.msh: the drums to the channels of the desk, with midish. In, everything on channel 9; out, a channel for each family. Used by rutea.py
+import "bata.mid"
+ct trk09
+g 0
+sel [mend]
+tevmap {note {0 9} 36..38} {note {0 0} 36..38}	# bombo: 909, Linn, 808
+tevmap {note {0 9} 40..45} {note {0 1} 40..45}	# caja, and claps and rims
+tevmap {note {0 9} 46..49} {note {0 2} 46..49}	# chapa: the hats
+tevmap {note {0 9} 60..67} {note {0 3} 60..67}	# manos: congas, wood, skin, toms
+export "ruteada.mid"

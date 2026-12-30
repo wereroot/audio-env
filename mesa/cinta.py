@@ -5,7 +5,7 @@ What is moved keeps its place and its length, so the pulse is still there when i
 import sys,importlib.util,array
 from tiempo import mapa
 n=sys.argv[1]; e=importlib.util.spec_from_file_location('r',f'obras/{n}/reparto.py'); R=importlib.util.module_from_spec(e); e.loader.exec_module(R); at=mapa(R.TEMPO,float(sys.argv[2]))
-STEM=dict(yoshimi=['bajo','teclas','efectos'],grabados=['grabados'],bata=['bombo','bata'])
+STEM=dict(yoshimi=['bajo','teclas','efectos'],grabados=['figura','cuerdas'],bata=['bombo','caja','chapa','manos'])
 for c,k,que,quienes in R.CINTA:
     a,b=(int((at(4*x)+.4)*48000) for x in(c,c+k)); L=b-a
     for x in [z for y in quienes for z in STEM[y]]:
@@ -32,12 +32,12 @@ for c,k,que,quienes in R.CINTA:
     print('bar',c,que,*quienes)
 # the send: a tape with only the thrown ends, that mezcla.sh takes to the echo and to the big room
 import os
-z=max(os.path.getsize(f'work/{n}.{x}.raw') for x in('grabados','teclas','efectos'))
+z=max(os.path.getsize(f'work/{n}.{x}.raw') for x in('figura','cuerdas','teclas','efectos'))
 with open(f'work/{n}.envio.raw','wb') as f:
     f.truncate(z)
     for c,k,quienes in R.ENVIO:
         a,b=(int((at(4*x)+.4)*48000) for x in(c,c+k)); L=b-a; o=array.array('f',bytes(8*L))
-        for x in quienes:
+        for x in [z for y in quienes for z in dict(grabados=['figura','cuerdas'],bata=['caja','chapa','manos']).get(y,[y])]:
             with open(f'work/{n}.{x}.raw','rb') as g: g.seek(a*8); s=array.array('f',g.read(L*8))
             for i in range(len(s)): o[i]+=s[i]*min(1,(i//2)/480,(L-i//2)/2400)
         f.seek(a*8); f.write(o.tobytes())
