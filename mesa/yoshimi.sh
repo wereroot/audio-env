@@ -20,7 +20,7 @@ for v in 1 2 3; do
 	HOME=$W/casa "$Y/bin/yoshimi" -i -C -J -j < "$W/orden" > "$W/yoshimi.log" 2>&1 8>&- & y=$!
 	exec 7<> "$W/orden"; i=0; until jack_lsp 2> /dev/null | grep -q '^yoshimi' || [ $i -ge 40 ]; do i=$((i + 1)); sleep .25; done
 	sleep 1; while read -r l; do echo "$l" >&7; sleep .05; done < "$W/carga"; sleep 2
-	work/yoshimi "$s" < "$W/notas" > "$W/sale.raw" 2> "$W/toca.log"; r=$?
+	timeout -k 5 "${LIMITE:-240}" work/yoshimi "$s" < "$W/notas" > "$W/sale.raw" 2> "$W/toca.log"; r=$?
 	exec 7>&-; cierra
 	if [ $r = 0 ] && [ "$(($(wc -c < "$W/sale.raw") / 384000))" -ge "$((s - 1))" ] && [ "$(grep -c ' loaded ' "$W/yoshimi.log")" -ge "$(grep -c '^load' "$W/carga")" ]; then cat "$W/sale.raw"; exit 0; fi
 	echo "yoshimi.sh: try $v failed (rc $r)" >&2; cp "$W/jack.log" work/jack.log; cp "$W/yoshimi.log" work/yoshimi.log; sleep 2
