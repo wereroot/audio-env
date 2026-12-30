@@ -6,6 +6,13 @@ B=dict(la=[33,36,38,40,43,45],re=[38,33,36,40,43,45],fa=[29,33,36,38,41,45],sol=
 U=dict(la=[57,60,62,64,67,69,72],re=[57,60,62,64,67,69,72],fa=[57,60,62,64,67,69,72],sol=[57,59,62,64,67,69,74])
 S=[('puerta','la'),('asoma','la'),('entra','la'),('llega','la'),('camina','la'),('gira','re'),('corre','re'),('contesta','fa'),
    ('hueco','fa'),('espera','la'),('vuelve','la'),('motor','la'),('cruza','sol'),('insiste','re'),('afloja','la'),('queda','la')]
+# Once a groove has formed and it is good to be in, it stays: these sections are said again so many times (16 bars are 31 seconds). Kick, snare and
+# bass go on as they were, without the hole at the end of the eight; above them only one thing at a time comes in or leaves
+SOSTIENE=dict(llega=2,corre=2,motor=3); OTRA={} # copy: (section, which one)
+for s,n in SOSTIENE.items():
+    for i in range(2,n+1): OTRA[f'{s}_{i}']=(s,i)
+def copias(s): return [s]+[x for x,(o,_) in OTRA.items() if o==s]
+S=[(x,h) for s,h in S for x in copias(s)]
 PLAN=dict(planteo=['puerta','asoma','entra','llega'],cuerpo=['camina','gira','corre','contesta'],hueco_y_vuelta=['hueco','espera','vuelve','motor'],salida=['cruza','insiste','afloja','queda'])
 def b(d): return '{ <<: *base, '+', '.join(f'{k}: {v}' for k,v in d.items())+' }'
 T={}
@@ -112,12 +119,13 @@ import math
 # the rhythm that all of them share is the theme: its first bar and its second, and after them the answer
 RITMOS=[([.5,.25,.75,.25,.25,2],[.6,.42,.5,.42,.48,.64]),([.5,.25,.5,.25,.5,.5,1.5],[.58,.42,.5,.6,.5,.46,.54]),([.25,.25,.5,.5,.5,2],[.46,.42,.58,.46,.5,.6]),([.75,.25,3],[.5,.42,.56])]
 ORDEN=[0,1,2,3]*4
-ARCOS=[['llega'],['gira','corre'],['motor'],['insiste']]; SEPARA=[0,.5,0,.5] # how much of the drift each arc has: in the first and the third they stay together
+ARCOS=[copias('llega'),['gira']+copias('corre'),copias('motor'),['insiste']]; SEPARA=[0,.5,0,.5] # how much of the drift each arc has: in the first and the third they stay together
+AIRE=[{6,7},set(range(8,12)),set(range(8,16)),set()] # bars of each arc where the lead is silent and the groove is alone
 def deriva(n,x,lineas,callan,**mas): # x: how late (or early, below 0) it is at the farthest, in quarters for each eight bars
-    for a,sep in zip(ARCOS,SEPARA):
+    for a,sep,aire in zip(ARCOS,SEPARA,AIRE):
         Q=32*len(a); pasa=lambda q: round(q+x*sep*len(a)*math.sin(math.pi*q/Q)**2,4); q=0; v=[]
         for i in range(Q//4):
-            u=[]; R,F=RITMOS[ORDEN[i%16]]; F=[0]*len(F) if i%8 in callan and 0<i<Q//4-1 else F; h=lineas[i%4]
+            u=[]; R,F=RITMOS[ORDEN[i%16]]; F=[0]*len(F) if (i%8 in callan and 0<i<Q//4-1) or (n=='can_pua' and i in aire) else F; h=lineas[i%4]
             for d in R: u.append(round(pasa(q+d)-pasa(q),4)); q+=d
             T[n]['u'][f'{a[0]}{i}']=dict(alturas=[h[y%len(h)] for y in range(len(R))],duraciones=u,dinamicas=F,**mas); v.append((q,f'{a[0]}{i}'))
         for i,k in enumerate(a): T[n]['f'][k]=' '.join(y for z,y in v if 32*i<z<=32*i+32)
@@ -125,6 +133,17 @@ def deriva(n,x,lineas,callan,**mas): # x: how late (or early, below 0) it is at 
 deriva('can_pua',-.5,[[2,5,5,5,6,3],[2,5,5,7,6,5,3],[6,6,4,3,4,2],[1,3,1]],())
 deriva('moto_mano',.5,[[1,3,3,3,4,2],[1,3,3,4,3,2,1],[4,4,2,1,2,1],[1,2,1]],(1,3,4))
 deriva('moto_acorde',.25,[[1,2,2,2,3,1],[1,2,2,3,2,2,1],[3,3,2,1,2,1],[1,2,1]],(1,2,3,5,6),voces='[[0],[2]]')
+# the copies: the same bars, and the hole of the last one only at the end of the whole stay
+for n,t in T.items():
+    for s in SOSTIENE:
+        c=copias(s); v=t['f'].get(s,t['f']['_']).split()
+        if n in('can_pua','moto_mano','moto_acorde'): continue # deriva wrote them
+        for i,x in enumerate(c):
+            w=v[:]
+            if n in('ebm_bombo','ebm_caja','ebm_bajo','ebm_chapa') and x!=c[-1]: w[-1]=w[0]
+            if n=='ebm_chapa': w=[('contra','fina','contra')[i%3] if y!='calla' else y for y in w]
+            if n=='ruido' and x!=c[-1]: w=['calla']*8
+            t['f'][x]=' '.join(w)
 # the lead breathes: from hardly there to clear, some 9 dB inside each turn
 for x in T['can_pua']['u'].values(): x['dinamicas']=[round(max(0,d*1.5-.24),3) if d else 0 for d in x['dinamicas']]
 # who plays each section: names of bancos/programas.py. The question takes one, the answer the next one, and so on
@@ -146,6 +165,17 @@ if SEM:
             z.shuffle(v); c=sum(bool({x.split('_')[0] for x in a.split()}&{x.split('_')[0] for x in b.split()}) for a,b in zip(v,v[1:]))
             if c<best[0]: best=(c,v[:])
         SUENA[n].update(zip(k,best[1]))
+# Like a painting: from one section to the next only one of them changes its player, by turns, and the others stay. So each is heard for some three
+# sections, and the piece goes to another place without a seam. A phrase and its answer are of the same family, in its different ways
+TURNO=['can_pua','moto_acorde','moto_mano']; ORIG=[x for x,_ in S if x not in OTRA]
+for n in TURNO:
+    w=SUENA[n]; ahora=None
+    for i,x in enumerate(ORIG):
+        if ahora is None or TURNO[i%3]==n: ahora=w[x]
+        fam=ahora.split()[0].split('_')[0]; w[x]=' '.join(y for y in ahora.split() if y.split('_')[0]==fam)
+    if '-v' in sys.argv: print(n,[w[x] for x in ORIG])
+for w in SUENA.values(): # a copy keeps the players of its section, and begins with the next one
+    for x,(s,i) in OTRA.items(): q=w[s].split(); w[x]=' '.join(q[(i-1)%len(q):]+q[:(i-1)%len(q)])
 sys.path.insert(0,os.path.join(D,'../../bancos')); from programas import N as PROG
 GRAVE={('ebm_canto','fagot'),('ebm_canto','chelos'),('moto_acorde','chelos'),('can_pua','fagot')} # these go an octave down
 for n,w in SUENA.items():
@@ -171,7 +201,7 @@ for n,t in T.items():
         f=t['f'].get(s,t['f']['_']).split(); L=sum(largo(t['u'][x]) for x in f); TOT[n]=TOT.get(n,0)+L
         r='' if isinstance(t['reg'],list) else f"registro: {(B if t['reg']=='B' else U)[h]}, "
         o.append(f"  s_{s}: {{ {r}forma: [{', '.join(f)}] }}")
-    for k,v in PLAN.items(): o.append(f"  {k}: {{ forma: [{', '.join('s_'+x for x in v)}] }}")
+    for k,v in PLAN.items(): o.append(f"  {k}: {{ forma: [{', '.join('s_'+y for x in v for y in copias(x))}] }}")
     o.append('forma: [ '+', '.join(PLAN)+' ]'); open(f'{D}/{n}.yml','w').write('\n'.join(o)+'\n')
 assert all(abs(x-32*len(S))<1e-2 for x in TOT.values()),TOT
 print(len(T),'trees',len(S)*8,'bars',round(len(S)*32*60/122),'s')

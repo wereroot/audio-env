@@ -1,0 +1,42 @@
+# ebm_caja.yml: written by escribe.py; the plan is the same in every track
+nombre: 'ebm_caja'
+complementos: 'enchufes.py'
+base: &base
+  BPMs: [ 122 ]
+  programas: [ 0 ]
+  metro: 4/4
+  letras: [ '-' ]
+  registro: [42]
+  alturas: [1]
+  duraciones: [1]
+  dinamicas: [0]
+  fluctuar: { dinamicas: 0.05 }
+unidades:
+  dos: { <<: *base, duraciones: [1], dinamicas: [0.0, 0.31, 0.0, 0.318] }
+  sombra: { <<: *base, alturas: [1, 1, 1, 1, 1, 1], duraciones: [1, 1, 0.75, 0.25, 0.75, 0.25], dinamicas: [0.0, 0.31, 0.0, 0.103, 0.318, 0.129] }
+  calla: { <<: *base, duraciones: [4], dinamicas: [0.0] }
+  s_puerta: { forma: [calla, calla, calla, calla, calla, calla, calla, calla] }
+  s_asoma: { forma: [calla, calla, calla, calla, calla, calla, calla, calla] }
+  s_entra: { forma: [calla, calla, calla, calla, calla, calla, calla, calla] }
+  s_llega: { forma: [dos, dos, dos, sombra, dos, dos, sombra, dos] }
+  s_llega_2: { forma: [dos, dos, dos, sombra, dos, dos, sombra, calla] }
+  s_camina: { forma: [dos, dos, dos, sombra, dos, dos, sombra, calla] }
+  s_gira: { forma: [dos, dos, dos, sombra, dos, dos, sombra, calla] }
+  s_corre: { forma: [dos, dos, dos, sombra, dos, dos, sombra, dos] }
+  s_corre_2: { forma: [dos, dos, dos, sombra, dos, dos, sombra, calla] }
+  s_contesta: { forma: [dos, dos, dos, sombra, dos, dos, sombra, calla] }
+  s_hueco: { forma: [calla, calla, calla, calla, calla, calla, calla, calla] }
+  s_espera: { forma: [calla, calla, calla, calla, calla, calla, calla, calla] }
+  s_vuelve: { forma: [calla, calla, calla, calla, dos, dos, dos, sombra] }
+  s_motor: { forma: [dos, dos, dos, sombra, dos, dos, sombra, dos] }
+  s_motor_2: { forma: [dos, dos, dos, sombra, dos, dos, sombra, dos] }
+  s_motor_3: { forma: [dos, dos, dos, sombra, dos, dos, sombra, calla] }
+  s_cruza: { forma: [dos, dos, dos, sombra, dos, dos, sombra, calla] }
+  s_insiste: { forma: [dos, dos, dos, sombra, dos, dos, sombra, calla] }
+  s_afloja: { forma: [calla, calla, calla, calla, calla, calla, calla, calla] }
+  s_queda: { forma: [calla, calla, calla, calla, calla, calla, calla, calla] }
+  planteo: { forma: [s_puerta, s_asoma, s_entra, s_llega, s_llega_2] }
+  cuerpo: { forma: [s_camina, s_gira, s_corre, s_corre_2, s_contesta] }
+  hueco_y_vuelta: { forma: [s_hueco, s_espera, s_vuelve, s_motor, s_motor_2, s_motor_3] }
+  salida: { forma: [s_cruza, s_insiste, s_afloja, s_queda] }
+forma: [ planteo, cuerpo, hueco_y_vuelta, salida ]
