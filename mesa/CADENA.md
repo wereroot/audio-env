@@ -151,8 +151,9 @@ insertos, buses y bandas, y con otra mezcla corriendo al mismo tiempo:
 | 64 | 15 ms | 10,5 s |
 
 El sonido cruza cuatro buffers, uno por cada vuelta (`loop`), más unos 10 ms fijos. Entonces **con
-128 se puede pensar en tocar en vivo**. Falta sumar la placa y el sintetizador, y
-falta probarlo en tiempo real: que alcance en promedio no asegura que no haya cortes.
+128 se puede pensar en tocar en vivo**. Probado
+contra un reloj que pide cada bloque a tiempo, como una placa, con 10,7 ms de colchón: 18 segundos con
+256, 128 y 64, ningún corte. Falta la prueba larga, con la placa y el sintetizador, que suman su retraso.
 
 Dos cosas de hoy no sirven en vivo como están, porque leen el canal entero antes de empezar: la
 medida de sonoridad y la segunda pasada del nivel. En vivo van con ganancias fijas,
