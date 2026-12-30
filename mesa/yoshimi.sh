@@ -12,11 +12,12 @@ cierra() { # politely, and after two seconds not
 	j=; y=
 }
 trap 'cierra; rm -rf "$W"' EXIT; trap 'exit 1' INT TERM HUP
+# JACK remembers eight server names and never forgets the dead ones: the names are few and used again, one for each that runs at the same time
+mkdir -p work; for k in 1 2 3 4 5; do exec 8> "work/jack.$k.lock"; flock -n 8 && break; done; export JACK_DEFAULT_SERVER=mesa_$k
 for v in 1 2 3; do
-	export JACK_DEFAULT_SERVER=mesa$$_$v
-	jackd -r -n "$JACK_DEFAULT_SERVER" -d dummy -r 48000 -p 512 -w "${ESPERA:-2000}" > "$W/jack.log" 2>&1 & j=$!
+	jackd -r -n "$JACK_DEFAULT_SERVER" -d dummy -r 48000 -p 512 -w "${ESPERA:-2000}" > "$W/jack.log" 2>&1 8>&- & j=$!
 	i=0; until jack_lsp > /dev/null 2>&1 || [ $i -ge 40 ]; do i=$((i + 1)); sleep .25; done # the server is there when it answers
-	HOME=$W/casa "$Y/bin/yoshimi" -i -C -J -j < "$W/orden" > "$W/yoshimi.log" 2>&1 & y=$!
+	HOME=$W/casa "$Y/bin/yoshimi" -i -C -J -j < "$W/orden" > "$W/yoshimi.log" 2>&1 8>&- & y=$!
 	exec 7<> "$W/orden"; i=0; until jack_lsp 2> /dev/null | grep -q '^yoshimi' || [ $i -ge 40 ]; do i=$((i + 1)); sleep .25; done
 	sleep 1; while read -r l; do echo "$l" >&7; sleep .05; done < "$W/carga"; sleep 2
 	work/yoshimi "$s" < "$W/notas" > "$W/sale.raw" 2> "$W/toca.log"; r=$?
