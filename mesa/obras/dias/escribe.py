@@ -100,6 +100,10 @@ T['ruido']=dict(reg=[48,55,60,64,69,76],u=dict(
   entra='calla calla calla uno calla calla calla salpica',camina='uno calla calla calla dos calla calla largo',contesta='calla uno calla calla calla salpica calla sube',
   hueco='calla calla largo calla calla calla dos calla',espera='calla salpica calla calla calla largo calla sube',vuelve='calla uno calla calla calla dos calla sube',
   cruza='calla calla calla salpica calla calla calla largo',afloja='calla dos calla calla calla largo calla calla',queda='calla calla uno calla calla calla largo calla'))
+# Few noises: they distract. One in each section and no more, once at its first place and once at its last, and in one of every three none
+for i,(s,_) in enumerate(S):
+    v=T['ruido']['f'].get(s,T['ruido']['f']['_']).split(); q=[j for j,x in enumerate(v) if x!='calla']; j=None if i%3==2 or not q else q[0] if i%2 else q[-1]
+    T['ruido']['f'][s]=' '.join(x if k==j else 'calla' for k,x in enumerate(v))
 # The drift. In these sections the lead, the hands and the keys say the same motif, begun together. Then one hurries and
 # the others hold back, a few beats a minute, a little more with every note: nobody hears it start. In the middle they are the farthest
 # apart, and they come back the same way until the last bar finds them together. Kick and bass do not move.

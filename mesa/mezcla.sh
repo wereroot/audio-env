@@ -20,7 +20,7 @@ ecasound -q -z:nodb -z:mixmode,sum -b:1024 \
 	-a:bajo $F -i:"$o.bajo.raw" -eadb:"$(mas "$y" "${BAJO:-3}")" -efh:30 $(comp -24 2.5 25 180) \
 	-a:teclas $F -i:"$o.teclas.raw" -eadb:"$(mas "$y" "${TECLAS:-0}")" -efh:130 $(comp -26 2 20 250) -el:PlateX2,0.45,0.4,0.7,"$(por "$sala" .6)" \
 	-a:grabados $F -i:"$o.grabados.raw" -eadb:"$(mas "$g" "${GRABADOS:-3}")" -efh:40 $(comp -26 2 12 200) -el:PlateX2,0.5,0.5,0.65,"$(por "$sala" .9)" \
-	-a:efectos $F -i:"$o.efectos.raw" -eadb:"$(mas "$e" "${EFECTOS:-0}")" -efh:180 $(comp -28 3 8 160) -el:PlateX2,0.6,0.6,0.6,"$sala" \
+	-a:efectos $F -i:"$o.efectos.raw" -eadb:"$(mas "$e" "${EFECTOS:--5}")" -efh:180 $(comp -28 3 8 160) -el:PlateX2,0.6,0.6,0.6,"$sala" \
 	-a:eco $F -i:"$o.eco.raw" -eadb:"$(mas "$g" "${ECODB:--4}")" -efh:300 -efl:3800 -el:PlateX2,0.6,0.5,0.6,0.25 \
 	-a:lejos $F -i:"$o.envio.raw" -eadb:"$(mas "$g" "${LEJOS:--7}")" -efh:350 -el:PlateX2,0.7,0.86,0.45,1 \
 	-a:bombo,bata,bajo,teclas,grabados,efectos,eco,lejos $F -o:loop,1 \

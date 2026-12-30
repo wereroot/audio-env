@@ -10,6 +10,7 @@ CINTA=[(23,1,'atras',['bata']),(31,1,'frena',TODOS),(38,1,'doble',['bata']),(47,
 ENVIO=[(3,1,['efectos']),(13,1,['grabados']),(15,1,['grabados','efectos']),(21,1,['grabados']),(23,1,['efectos']),(30,1,['grabados','teclas']),(35,1,['grabados']),(39,1,['grabados','efectos']),(46,1,['teclas']),
  (54,1,['grabados','bata']),(55,1,['efectos']),(58,1,['grabados']),(62,2,['grabados','efectos']),(66,1,['grabados','efectos']),(70,1,['grabados','efectos']),(74,1,['grabados']),(78,2,['grabados','efectos']),(85,1,['grabados']),
  (87,1,['bata','efectos']),(94,1,['teclas']),(98,1,['grabados']),(102,2,['grabados','efectos']),(107,1,['bata']),(110,1,['grabados','teclas']),(114,1,['grabados']),(118,2,['grabados','efectos']),(122,2,['grabados','efectos']),(126,2,['grabados','efectos'])]
+ENVIO=[(c,k,[x for x in q if x!='efectos'] if len(q)>1 else q) for c,k,q in ENVIO] # the noises do not go to the echo with the others
 # another telling (SEMILLA): the hands on the tape do other things to the drums
 import os,random
 _s=int(os.environ.get('SEMILLA','0'))
