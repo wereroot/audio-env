@@ -1,0 +1,101 @@
+# can_pua.yml: written by escribe.py; the plan is the same in every track
+nombre: 'can_pua'
+complementos: 'enchufes.py'
+base: &base
+  BPMs: [ 122 ]
+  programas: [ 0 ]
+  metro: 4/4
+  letras: [ '-' ]
+  registro: [57, 60, 62, 64, 67, 69, 72]
+  transportar: -1
+  alturas: [1]
+  duraciones: [1]
+  dinamicas: [0]
+  fluctuar: { dinamicas: 0.05 }
+unidades:
+  calla: { <<: *base, alturas: [1], duraciones: [4], dinamicas: [0.0] }
+  canta__arpa_al_reves: { <<: *base, alturas: [4, 6, 5, 6, 3], duraciones: [1.5, 0.25, 0.25, 1.5, 4.5], dinamicas: [0.258, 0.168, 0.181, 0.297, 0.232], programas: [27] }
+  canta_r__arpa_al_reves: { <<: *base, alturas: [5, 4, 3, 4, 1], duraciones: [1, 0.5, 0.5, 1.5, 4.5], dinamicas: [0.245, 0.181, 0.194, 0.258, 0.219], programas: [27] }
+  popipi__arpa_al_reves: { <<: *base, alturas: [2, 5, 5, 5, 6, 3, 2, 5, 5, 7, 6, 5, 3], duraciones: [0.5, 0.25, 0.75, 0.25, 0.25, 2, 0.5, 0.25, 0.5, 0.25, 0.5, 0.5, 1.5], dinamicas: [0.284, 0.168, 0.219, 0.168, 0.206, 0.31, 0.271, 0.168, 0.219, 0.284, 0.219, 0.194, 0.245], programas: [27] }
+  popipi_r__marimba_lenta: { <<: *base, alturas: [6, 6, 4, 3, 4, 2, 1, 3, 1], duraciones: [0.25, 0.25, 0.5, 0.5, 0.5, 2, 0.75, 0.25, 3], dinamicas: [0.194, 0.168, 0.271, 0.194, 0.219, 0.284, 0.219, 0.168, 0.258], programas: [22] }
+  popipi_c__arpa_al_reves: { <<: *base, alturas: [2, 5, 5, 3], duraciones: [0.5, 0.25, 0.75, 2.5], dinamicas: [0.219, 0.155, 0.194, 0.219], programas: [27] }
+  rueda__marimba_lenta: { <<: *base, alturas: [1, 3, 4, 1, 3, 5, 1, 3, 6, 5, 4], duraciones: [0.5, 0.25, 0.5, 0.5, 0.25, 0.75, 0.5, 0.25, 1.5, 0.5, 2.5], dinamicas: [0.219, 0.155, 0.206, 0.232, 0.168, 0.245, 0.245, 0.181, 0.31, 0.206, 0.245], programas: [22] }
+  rueda_r__arpa_rapida: { <<: *base, alturas: [7, 6, 4, 6, 4, 3, 4, 3, 1], duraciones: [0.5, 0.25, 0.75, 0.5, 0.25, 0.75, 0.5, 0.25, 4.25], dinamicas: [0.284, 0.181, 0.219, 0.245, 0.168, 0.206, 0.219, 0.155, 0.258], programas: [25] }
+  rueda_c__marimba_lenta: { <<: *base, alturas: [1, 3, 5, 4], duraciones: [0.5, 0.25, 0.5, 2.75], dinamicas: [0.194, 0.155, 0.219, 0.206], programas: [22] }
+  llega0__arpa: { <<: *base, alturas: [2, 5, 5, 5, 6, 3], duraciones: [0.5, 0.25, 0.75, 0.25, 0.25, 2.0], dinamicas: [0.284, 0.168, 0.219, 0.168, 0.206, 0.31], programas: [24] }
+  llega1__arpa: { <<: *base, alturas: [2, 5, 5, 7, 6, 5, 3], duraciones: [0.5, 0.25, 0.5, 0.25, 0.5, 0.5, 1.5], dinamicas: [0.271, 0.168, 0.219, 0.284, 0.219, 0.194, 0.245], programas: [24] }
+  llega2__arpa: { <<: *base, alturas: [6, 6, 4, 3, 4, 2], duraciones: [0.25, 0.25, 0.5, 0.5, 0.5, 2.0], dinamicas: [0.194, 0.168, 0.271, 0.194, 0.219, 0.284], programas: [24] }
+  llega3__arpa: { <<: *base, alturas: [1, 3, 1], duraciones: [0.75, 0.25, 3.0], dinamicas: [0.219, 0.168, 0.258], programas: [24] }
+  llega4__arpa: { <<: *base, alturas: [2, 5, 5, 5, 6, 3], duraciones: [0.5, 0.25, 0.75, 0.25, 0.25, 2.0], dinamicas: [0.284, 0.168, 0.219, 0.168, 0.206, 0.31], programas: [24] }
+  llega5__arpa: { <<: *base, alturas: [2, 5, 5, 7, 6, 5, 3], duraciones: [0.5, 0.25, 0.5, 0.25, 0.5, 0.5, 1.5], dinamicas: [0.271, 0.168, 0.219, 0.284, 0.219, 0.194, 0.245], programas: [24] }
+  llega6__arpa: { <<: *base, alturas: [6, 6, 4, 3, 4, 2], duraciones: [0.25, 0.25, 0.5, 0.5, 0.5, 2.0], dinamicas: [0.194, 0.168, 0.271, 0.194, 0.219, 0.284], programas: [24] }
+  llega7__arpa: { <<: *base, alturas: [1, 3, 1], duraciones: [0.75, 0.25, 3.0], dinamicas: [0.219, 0.168, 0.258], programas: [24] }
+  tropieza__pulsada: { <<: *base, alturas: [4, 4, 5, 4, 2, 4, 4, 5, 7], duraciones: [0.25, 0.5, 0.25, 0.5, 1.5, 0.25, 0.5, 0.25, 4], dinamicas: [0.219, 0.284, 0.181, 0.219, 0.258, 0.206, 0.271, 0.194, 0.31], programas: [3] }
+  tropieza_r__pulsada: { <<: *base, alturas: [5, 3, 5, 3, 2, 3, 1], duraciones: [0.25, 0.5, 0.25, 0.5, 0.75, 0.25, 5.5], dinamicas: [0.219, 0.271, 0.181, 0.232, 0.206, 0.168, 0.271], programas: [3] }
+  gira0__arpa_lenta: { <<: *base, alturas: [2, 5, 5, 5, 6, 3], duraciones: [0.4997, 0.2496, 0.748, 0.249, 0.2489, 1.9858], dinamicas: [0.284, 0.168, 0.219, 0.168, 0.206, 0.31], programas: [26] }
+  gira1__arpa_lenta: { <<: *base, alturas: [2, 5, 5, 7, 6, 5, 3], duraciones: [0.495, 0.2473, 0.4942, 0.2469, 0.4935, 0.4929, 1.476], dinamicas: [0.271, 0.168, 0.219, 0.284, 0.219, 0.194, 0.245], programas: [26] }
+  gira2__arpa_lenta: { <<: *base, alturas: [6, 6, 4, 3, 4, 2], duraciones: [0.2456, 0.2455, 0.4907, 0.4903, 0.49, 1.9568], dinamicas: [0.194, 0.168, 0.271, 0.194, 0.219, 0.284], programas: [26] }
+  gira3__arpa_lenta: { <<: *base, alturas: [1, 3, 1], duraciones: [0.7327, 0.2442, 2.9274], dinamicas: [0.219, 0.168, 0.258], programas: [26] }
+  gira4__arpa_lenta: { <<: *base, alturas: [2, 5, 5, 5, 6, 3], duraciones: [0.4877, 0.2439, 0.7317, 0.244, 0.2439, 1.9531], dinamicas: [0.284, 0.168, 0.219, 0.168, 0.206, 0.31], programas: [26] }
+  gira5__arpa_lenta: { <<: *base, alturas: [2, 5, 5, 7, 6, 5, 3], duraciones: [0.4888, 0.2445, 0.4892, 0.2447, 0.4896, 0.49, 1.4721], dinamicas: [0.271, 0.168, 0.219, 0.284, 0.219, 0.194, 0.245], programas: [26] }
+  gira6__arpa_lenta: { <<: *base, alturas: [6, 6, 4, 3, 4, 2], duraciones: [0.2457, 0.2459, 0.4919, 0.4925, 0.4929, 1.9769], dinamicas: [0.194, 0.168, 0.271, 0.194, 0.219, 0.284], programas: [26] }
+  gira7__arpa_lenta: { <<: *base, alturas: [1, 3, 1], duraciones: [0.7436, 0.2482, 2.9892], dinamicas: [0.219, 0.168, 0.258], programas: [26] }
+  gira8__marimba: { <<: *base, alturas: [2, 5, 5, 5, 6, 3], duraciones: [0.5003, 0.2504, 0.752, 0.251, 0.2511, 2.0142], dinamicas: [0.284, 0.168, 0.219, 0.168, 0.206, 0.31], programas: [20] }
+  gira9__marimba: { <<: *base, alturas: [2, 5, 5, 7, 6, 5, 3], duraciones: [0.505, 0.2527, 0.5058, 0.2531, 0.5065, 0.5071, 1.524], dinamicas: [0.271, 0.168, 0.219, 0.284, 0.219, 0.194, 0.245], programas: [20] }
+  gira10__marimba: { <<: *base, alturas: [6, 6, 4, 3, 4, 2], duraciones: [0.2544, 0.2545, 0.5093, 0.5097, 0.51, 2.0432], dinamicas: [0.194, 0.168, 0.271, 0.194, 0.219, 0.284], programas: [20] }
+  gira11__marimba: { <<: *base, alturas: [1, 3, 1], duraciones: [0.7673, 0.2558, 3.0726], dinamicas: [0.219, 0.168, 0.258], programas: [20] }
+  gira12__marimba: { <<: *base, alturas: [2, 5, 5, 5, 6, 3], duraciones: [0.5123, 0.2561, 0.7683, 0.256, 0.2561, 2.0469], dinamicas: [0.284, 0.168, 0.219, 0.168, 0.206, 0.31], programas: [20] }
+  gira13__marimba: { <<: *base, alturas: [2, 5, 5, 7, 6, 5, 3], duraciones: [0.5112, 0.2555, 0.5108, 0.2553, 0.5104, 0.51, 1.5279], dinamicas: [0.271, 0.168, 0.219, 0.284, 0.219, 0.194, 0.245], programas: [20] }
+  gira14__marimba: { <<: *base, alturas: [6, 6, 4, 3, 4, 2], duraciones: [0.2543, 0.2541, 0.5081, 0.5075, 0.5071, 2.0231], dinamicas: [0.194, 0.168, 0.271, 0.194, 0.219, 0.284], programas: [20] }
+  gira15__marimba: { <<: *base, alturas: [1, 3, 1], duraciones: [0.7564, 0.2518, 3.0108], dinamicas: [0.219, 0.168, 0.258], programas: [20] }
+  canta_r__clarinete: { <<: *base, alturas: [5, 4, 3, 4, 1], duraciones: [1, 0.5, 0.5, 1.5, 4.5], dinamicas: [0.245, 0.181, 0.194, 0.258, 0.219], programas: [40] }
+  canta__pviola_rapida: { <<: *base, alturas: [4, 6, 5, 6, 3], duraciones: [1.5, 0.25, 0.25, 1.5, 4.5], dinamicas: [0.258, 0.168, 0.181, 0.297, 0.232], programas: [29] }
+  tropieza__pviolin_rapida: { <<: *base, alturas: [4, 4, 5, 4, 2, 4, 4, 5, 7], duraciones: [0.25, 0.5, 0.25, 0.5, 1.5, 0.25, 0.5, 0.25, 4], dinamicas: [0.219, 0.284, 0.181, 0.219, 0.258, 0.206, 0.271, 0.194, 0.31], programas: [33] }
+  tropieza_r__pviolin: { <<: *base, alturas: [5, 3, 5, 3, 2, 3, 1], duraciones: [0.25, 0.5, 0.25, 0.5, 0.75, 0.25, 5.5], dinamicas: [0.219, 0.271, 0.181, 0.232, 0.206, 0.168, 0.271], programas: [32] }
+  tropieza_c__pviolin_lenta: { <<: *base, alturas: [4, 4, 2], duraciones: [0.25, 0.5, 3.25], dinamicas: [0.194, 0.245, 0.206], programas: [34] }
+  popipi__clarinete: { <<: *base, alturas: [2, 5, 5, 5, 6, 3, 2, 5, 5, 7, 6, 5, 3], duraciones: [0.5, 0.25, 0.75, 0.25, 0.25, 2, 0.5, 0.25, 0.5, 0.25, 0.5, 0.5, 1.5], dinamicas: [0.284, 0.168, 0.219, 0.168, 0.206, 0.31, 0.271, 0.168, 0.219, 0.284, 0.219, 0.194, 0.245], programas: [40] }
+  rueda_r__clarinete: { <<: *base, alturas: [7, 6, 4, 6, 4, 3, 4, 3, 1], duraciones: [0.5, 0.25, 0.75, 0.5, 0.25, 0.75, 0.5, 0.25, 4.25], dinamicas: [0.284, 0.181, 0.219, 0.245, 0.168, 0.206, 0.219, 0.155, 0.258], programas: [40] }
+  motor0__pviola: { <<: *base, alturas: [2, 5, 5, 5, 6, 3], duraciones: [0.5, 0.25, 0.75, 0.25, 0.25, 2.0], dinamicas: [0.284, 0.168, 0.219, 0.168, 0.206, 0.31], programas: [28] }
+  motor1__pviola: { <<: *base, alturas: [2, 5, 5, 7, 6, 5, 3], duraciones: [0.5, 0.25, 0.5, 0.25, 0.5, 0.5, 1.5], dinamicas: [0.271, 0.168, 0.219, 0.284, 0.219, 0.194, 0.245], programas: [28] }
+  motor2__pviola: { <<: *base, alturas: [6, 6, 4, 3, 4, 2], duraciones: [0.25, 0.25, 0.5, 0.5, 0.5, 2.0], dinamicas: [0.194, 0.168, 0.271, 0.194, 0.219, 0.284], programas: [28] }
+  motor3__pviola: { <<: *base, alturas: [1, 3, 1], duraciones: [0.75, 0.25, 3.0], dinamicas: [0.219, 0.168, 0.258], programas: [28] }
+  motor4__pviola: { <<: *base, alturas: [2, 5, 5, 5, 6, 3], duraciones: [0.5, 0.25, 0.75, 0.25, 0.25, 2.0], dinamicas: [0.284, 0.168, 0.219, 0.168, 0.206, 0.31], programas: [28] }
+  motor5__pviola: { <<: *base, alturas: [2, 5, 5, 7, 6, 5, 3], duraciones: [0.5, 0.25, 0.5, 0.25, 0.5, 0.5, 1.5], dinamicas: [0.271, 0.168, 0.219, 0.284, 0.219, 0.194, 0.245], programas: [28] }
+  motor6__pviola: { <<: *base, alturas: [6, 6, 4, 3, 4, 2], duraciones: [0.25, 0.25, 0.5, 0.5, 0.5, 2.0], dinamicas: [0.194, 0.168, 0.271, 0.194, 0.219, 0.284], programas: [28] }
+  motor7__pviola: { <<: *base, alturas: [1, 3, 1], duraciones: [0.75, 0.25, 3.0], dinamicas: [0.219, 0.168, 0.258], programas: [28] }
+  canta__clarinete_lenta: { <<: *base, alturas: [4, 6, 5, 6, 3], duraciones: [1.5, 0.25, 0.25, 1.5, 4.5], dinamicas: [0.258, 0.168, 0.181, 0.297, 0.232], programas: [42] }
+  popipi_r__clarinete: { <<: *base, alturas: [6, 6, 4, 3, 4, 2, 1, 3, 1], duraciones: [0.25, 0.25, 0.5, 0.5, 0.5, 2, 0.75, 0.25, 3], dinamicas: [0.194, 0.168, 0.271, 0.194, 0.219, 0.284, 0.219, 0.168, 0.258], programas: [40] }
+  rueda_c__clarinete_lenta: { <<: *base, alturas: [1, 3, 5, 4], duraciones: [0.5, 0.25, 0.5, 2.75], dinamicas: [0.194, 0.155, 0.219, 0.206], programas: [42] }
+  insiste0__marimba: { <<: *base, alturas: [2, 5, 5, 5, 6, 3], duraciones: [0.4994, 0.2492, 0.746, 0.2481, 0.2478, 1.9729], dinamicas: [0.284, 0.168, 0.219, 0.168, 0.206, 0.31], programas: [20] }
+  insiste1__marimba: { <<: *base, alturas: [2, 5, 5, 7, 6, 5, 3], duraciones: [0.4909, 0.2452, 0.4898, 0.2446, 0.4889, 0.4885, 1.4637], dinamicas: [0.271, 0.168, 0.219, 0.284, 0.219, 0.194, 0.245], programas: [20] }
+  insiste2__marimba: { <<: *base, alturas: [6, 6, 4, 3, 4, 2], duraciones: [0.2439, 0.2438, 0.4879, 0.4881, 0.4885, 1.9594], dinamicas: [0.194, 0.168, 0.271, 0.194, 0.219, 0.284], programas: [20] }
+  insiste3__marimba: { <<: *base, alturas: [1, 3, 1], duraciones: [0.738, 0.2465, 2.9789], dinamicas: [0.219, 0.168, 0.258], programas: [20] }
+  insiste4__marimba: { <<: *base, alturas: [2, 5, 5, 5, 6, 3], duraciones: [0.5006, 0.2508, 0.754, 0.2519, 0.2522, 2.0271], dinamicas: [0.284, 0.168, 0.219, 0.168, 0.206, 0.31], programas: [20] }
+  insiste5__marimba: { <<: *base, alturas: [2, 5, 5, 7, 6, 5, 3], duraciones: [0.5091, 0.2548, 0.5102, 0.2554, 0.5111, 0.5115, 1.5363], dinamicas: [0.271, 0.168, 0.219, 0.284, 0.219, 0.194, 0.245], programas: [20] }
+  insiste6__marimba: { <<: *base, alturas: [6, 6, 4, 3, 4, 2], duraciones: [0.2561, 0.2562, 0.5121, 0.5119, 0.5115, 2.0406], dinamicas: [0.194, 0.168, 0.271, 0.194, 0.219, 0.284], programas: [20] }
+  insiste7__marimba: { <<: *base, alturas: [1, 3, 1], duraciones: [0.762, 0.2535, 3.0211], dinamicas: [0.219, 0.168, 0.258], programas: [20] }
+  rueda__pviolin_rapida: { <<: *base, alturas: [1, 3, 4, 1, 3, 5, 1, 3, 6, 5, 4], duraciones: [0.5, 0.25, 0.5, 0.5, 0.25, 0.75, 0.5, 0.25, 1.5, 0.5, 2.5], dinamicas: [0.219, 0.155, 0.206, 0.232, 0.168, 0.245, 0.245, 0.181, 0.31, 0.206, 0.245], programas: [33] }
+  popipi_r__fagot: { <<: *base, alturas: [6, 6, 4, 3, 4, 2, 1, 3, 1], duraciones: [0.25, 0.25, 0.5, 0.5, 0.5, 2, 0.75, 0.25, 3], dinamicas: [0.194, 0.168, 0.271, 0.194, 0.219, 0.284, 0.219, 0.168, 0.258], programas: [44], transportar: -13 }
+  tropieza_c__pviolin_rapida: { <<: *base, alturas: [4, 4, 2], duraciones: [0.25, 0.5, 3.25], dinamicas: [0.194, 0.245, 0.206], programas: [33] }
+  canta_r__arpa_lenta: { <<: *base, alturas: [5, 4, 3, 4, 1], duraciones: [1, 0.5, 0.5, 1.5, 4.5], dinamicas: [0.245, 0.181, 0.194, 0.258, 0.219], programas: [26] }
+  s_puerta: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [calla, calla, calla, canta__arpa_al_reves, calla, canta_r__arpa_al_reves] }
+  s_asoma: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [popipi__arpa_al_reves, calla, popipi_r__marimba_lenta, calla, popipi_c__arpa_al_reves, calla] }
+  s_entra: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [rueda__marimba_lenta, calla, rueda_r__arpa_rapida, calla, rueda_c__marimba_lenta, calla] }
+  s_llega: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [llega0__arpa, llega1__arpa, llega2__arpa, llega3__arpa, llega4__arpa, llega5__arpa, llega6__arpa, llega7__arpa] }
+  s_camina: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [calla, calla, calla, tropieza__pulsada, calla, tropieza_r__pulsada] }
+  s_gira: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [gira0__arpa_lenta, gira1__arpa_lenta, gira2__arpa_lenta, gira3__arpa_lenta, gira4__arpa_lenta, gira5__arpa_lenta, gira6__arpa_lenta, gira7__arpa_lenta] }
+  s_corre: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [gira8__marimba, gira9__marimba, gira10__marimba, gira11__marimba, gira12__marimba, gira13__marimba, gira14__marimba, gira15__marimba] }
+  s_contesta: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [canta__arpa_al_reves, calla, canta_r__clarinete, calla, popipi_c__arpa_al_reves, calla] }
+  s_hueco: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [canta__pviola_rapida, calla, calla, popipi_r__marimba_lenta, calla, calla] }
+  s_espera: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [tropieza__pviolin_rapida, calla, tropieza_r__pviolin, calla, tropieza_c__pviolin_lenta, calla] }
+  s_vuelve: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [popipi__clarinete, calla, rueda__marimba_lenta, calla, rueda_r__clarinete] }
+  s_motor: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [motor0__pviola, motor1__pviola, motor2__pviola, motor3__pviola, motor4__pviola, motor5__pviola, motor6__pviola, motor7__pviola] }
+  s_cruza: { registro: [57, 59, 62, 64, 67, 69, 74], forma: [canta__clarinete_lenta, calla, popipi_r__clarinete, calla, rueda_c__clarinete_lenta, calla] }
+  s_insiste: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [insiste0__marimba, insiste1__marimba, insiste2__marimba, insiste3__marimba, insiste4__marimba, insiste5__marimba, insiste6__marimba, insiste7__marimba] }
+  s_afloja: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [rueda__pviolin_rapida, calla, popipi_r__fagot, calla, calla, tropieza_c__pviolin_rapida] }
+  s_queda: { registro: [57, 60, 62, 64, 67, 69, 72], forma: [popipi__arpa_al_reves, calla, calla, canta_r__arpa_lenta, calla, calla] }
+  planteo: { forma: [s_puerta, s_asoma, s_entra, s_llega] }
+  cuerpo: { forma: [s_camina, s_gira, s_corre, s_contesta] }
+  hueco_y_vuelta: { forma: [s_hueco, s_espera, s_vuelve, s_motor] }
+  salida: { forma: [s_cruza, s_insiste, s_afloja, s_queda] }
+forma: [ planteo, cuerpo, hueco_y_vuelta, salida ]

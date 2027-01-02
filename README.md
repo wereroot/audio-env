@@ -1,220 +1,82 @@
-# Entorno de Produccion de Audio (Sonido y MIDI) para la terminal
+# audio-env
 
-Seteos, configs, notas, scripts, etc.
+Un estudio de sonido entero en la terminal: se escribe música en texto y sale sonido terminado,
+con programas libres que se conectan entre sí y sin abrir una sola ventana.
 
-## Dependencias
-pacman -S a2jmidid
+Este proyecto empezó hace unos diez años como
+**[lifofernandez/audio-env](https://github.com/lifofernandez/audio-env)**: notas, configuraciones
+y scripts para hacer música con JACK, FluidSynth, Yoshimi, midish y ecasound desde una consola.
+Este repositorio sale de ahí, y hoy la idea vuelve a estar vigente.
 
-## JACK1 y TiMIDIty + controlador externo 
+## Por qué ahora
 
-## AUDIO
-### Listar entradas y salidas JACK 
-```bash
-jack_lsp
+Lo que en 2017 era una preferencia, que todo fuera texto y se manejara con órdenes, hoy
+habilita algo que entonces no existía: **un asistente de inteligencia artificial puede trabajar en
+este estudio igual que una persona**, porque lee y escribe lo mismo que ella.
 
-```
-### Conectar dispoitivos de audio (pares cliente:puerto)
-```bash
-jack_connect IN OUT
-jack_connect zynaddsubfx:out_1 system:playback_1
+- **La música es texto.** Una parte es un árbol YAML de [yml2mid](https://gitlab.com/lf3/yml2mid):
+  se lee, se discute, se corrige y se compara entre versiones.
+- **La orquesta y la mesa también.** Un instrumento de Yoshimi, un canal o un compresor son un
+  renglón. Cambiar el sonido es cambiar un renglón.
+- **Se puede medir.** Sonoridad, presión, espectro y silencios salen en números. Quien no oye,
+  una máquina, mide; quien oye decide.
+- **Se repite.** Con la misma semilla sale la misma música.
+- **Corre en una máquina modesta,** sin placa de video ni programas pagos.
 
-# para bash scripts necesita escapar los : (dos putos)
-jack_connect zynaddsubfx\:out_1 system\:playback_1
-```
+Así se hicieron las piezas de `mesa/obras`: una persona pidiendo de palabra ("menos platillo",
+"que entre el bajo") y un asistente cambiando texto.
 
-### Iniciar y exponer Ecasound a JACK
-```bash
-ecasound -f:f32_le,2,48000 -i jack -o jack,system -G:jack,eca_slave,recv 
-# JACK transport tienen que estar "rodando" por el parametro "recv"
-```
-```bash
-ecasound -f:f32_le,2,48000 -s:mezcla.ecs 
-# cargar chainsetup: mezcla.ecs
-```
+## Por dónde empezar
 
-```bash
-# some reverb
-ecasound -f:f32_le,2,48000 -i jack -o jack,system -G:jack,eca_slave -etr:40,0,55 
+Hay dos maneras de usarlo. Comparten programas y no dependen una de la otra.
 
-```
-### Metronomo JACK 
-```bash
-jack_metro -f440 -b120
-jack_connect metro:120_bpm system:playback_1
-```
+| | Para qué | Cómo |
+|---|---|---|
+| [`sesion/`](sesion/) | **tocar**: los sintetizadores y la mesa encendidos, esperando notas | `SF2=banco.sf2 sh sesion/iniciar.sh` |
+| [`mesa/`](mesa/) | **producir**: de la partitura al archivo terminado, más rápido que el reloj | `cd mesa && make && sh suena.sh menor 120` |
 
+### Un ejemplo chico: una sesión
 
-## SYNTHES Y SAMPLERS
+    SF2=/usr/share/soundfonts/FluidR3_GM.sf2 sh sesion/iniciar.sh
 
-### Iniciar FLuidSynth a travez de JACK 
+Esa orden hace cinco cosas, en orden:
 
-#### Load command configuration file (shell commands)
-f, --load-config
+1. Enciende **JACK**, que es la bornera: todo programa de audio se enchufa ahí.
+2. Enciende **FluidSynth**, que toca sonidos grabados, con un par de salidas por canal.
+3. Enciende **Yoshimi**, que fabrica sonidos, con un par de salidas por parte.
+4. Enciende **ecasound**, que es la mesa, con `confs/mezcla.ecs`.
+5. Conecta los 32 cables y avisa si falta alguno.
 
-#### Bank Offset
-http://lists.nongnu.org/archive/html/fluid-dev/2004-06/msg00007.html
+Sin placa de sonido arranca igual, para probar el cableado. Con placa: `PLACA=hw:0`.
+`sh sesion/parar.sh` apaga lo que encendió, y nada más.
 
+### Un ejemplo más largo: una obra
 
-For example, consider two soundfonts, first.fs2 and second.fs2, which
-contain all presets in bank 0.
+`mesa/obras/menor` está escrita en yml2mid. `suena.sh` la lleva de la partitura al archivo:
 
-Load first.fs2 with bank offset 0:
+    partitura → notas → cómo se toca → quién la toca → un canal por instrumento → mezcla → máster
 
-> load /my/soundfonts/first.sf2 1 0
-loaded SoundFont has ID 1
+Cada flecha es un archivo de texto o de sonido que se puede abrir, mirar y rehacer. El mapa
+completo, con números, está en [`mesa/CADENA.md`](mesa/CADENA.md).
 
-Load second.fs2 with bank offset 1:
+## Qué hay en cada carpeta
 
-> load /my/soundfonts/second.fs2 1 1
-loaded SoundFont has ID 2
+| Carpeta | Qué tiene |
+|---|---|
+| `sesion/` | encender, conectar y apagar el estudio en vivo |
+| `mesa/` | la producción: obras, bancos de sonidos, mezcla |
+| `guias/` | lo aprendido de cada programa: [JACK](guias/jack.md), [Yoshimi](guias/yoshimi.md), [FluidSynth](guias/fluidsynth.md), [midish](guias/midish.md), [ecasound](guias/ecasound.md), y los [comandos](guias/comandos.md) originales |
+| `confs/`, `extras/` | configuraciones y programas chicos del proyecto original |
+| `reaper/` | la plantilla para usarlo con REAPER |
+| `reserva/` | lo que se dejó de usar, tal como estaba |
 
-Fluidsynth now assigns soundfont IDs starting with 1 instead of 0.
-The soundfont ID value 0 can be used in the revised implementation of the
-"select" command to simulate a MIDI bank-select and program change
-message sequence for a given channel and should have the same effect
-as sending MIDI bank select and program change.  I.e., when using
-soundfont ID 0 in "select" the soundfont list is searched for the
-first existing specified preset in the given bank.
+Lo que estaba anotado para investigar, y qué pasó con cada cosa: [`guias/pendientes.md`](guias/pendientes.md).
 
-For example, assign a preset 3 from bank 1 (second.fs2) to channel 5
-without using soundfont ID 2:
+## Qué hace falta
 
-> select 5 0 1 3
+JACK, ecasound **compilado con JACK**, Yoshimi, FluidSynth, midish, los plugins LADSPA de LSP y
+CAPS, ffmpeg, gawk, Python 3 y un compilador de C. Probado en Alpine. Alpine no trae ecasound ni
+`jack_connect`: lo primero se compila ([cómo](guias/ecasound.md)) y lo segundo lo
+reemplaza `sesion/conecta.c`.
 
-#### Bank select method ('gm' para GM soundfonts)
-
-http://www.fluidsynth.org/api/fluidsettings.xml#synth.midi-bank-select
-
-
-```bash
-fluidsynth  \
-	-is -ajack -l \
-	/usr/share/soundfonts/FluidR3_GM.sf2 \
-	-g0.8 -C0 -R0 -c16 \
-	-Twav -Os32 -r48000 \
-	-o audio.jack.id=FluidGM \
-	-o midi.alsa_seq.id=FluidGM \
-	-o shell.port=1301
-```
-
-
-### Iniciar YOSHIMI con alsamidi 
-```bash
-yoshimi -i --alsa-midi
-```
-
-### Iniciar TiMIDIty server a travez de JACK 
-```bash
-timidity -iAD -Oj -B 2,6
-```
-
-## MIDI
-
-### Listar entradas y salidas MIDI
-
-```bash
-aconnect -l
-```
-
-### Conectar dispositivos MIDI 
-
-```bash
-aconnect IN OUT
-```
-### MIDI dump
-
-```bash
-aseqdump
-```
-
-### Reproducir un archivo MIDI 
-
-#### Con ALSA aplaymidi a traves de puerto Trough
-
-```bash
-aplaymidi -p14 ARCHIVO.mid
-```
-
-#### Con tiMIDIty a travez del dispositivo default  
-
-```bash
-timidity ~/midi-simple/MIDI_sample.mid -Os 
-```
-
-### Grabar MIDI del puerto Through de ALSA
-
-*Graba todo lo que se envie a ese puero, algo similar a un  MIDI merge* 
-```bash
-arecordmidi -b100 -t3 -p14:0 -m129:0 -i9:8 REC.mid
-```
-(no conseguí escuchar el metronomo -m 129:0).
-
-
-### Timidity confs path
-
-/etc/timidity++
-
-### MIDI over LAN/WIFI
-```bash
-qmidinet -p 666
-```
-
-
-## INVESTIGAR, PROBAR y TO DO
-
-### Synths
-
-AMS AlsaModularSynth 
-
-http://alsamodular.sourceforge.net/
-
-startBristol -mini -jack -midi alsa -cli -window
-
-https://wiki.linuxaudio.org/apps/all/amsynth
-
-
-### Arpegiadores
-https://sourceforge.net/projects/arpage/
-
-http://qmidiarp.sourceforge.net/
-
-### Ruter MIDI 
-
-https://wiki.linuxaudio.org/apps/all/amidmap
-
-qmidiroute
-
-http://das.nasophon.de/mididings/
-
-https://github.com/tiwai/aseqview
-(lo probe, medio q no hace naa)
-
-https://wiki.linuxaudio.org/apps/all/alsa_patch_bay
-
-http://pkl.net/~node/software/alsa-patch-bay/
-
-https://wiki.linuxaudio.org/apps/all/alsa_midi_kommander
-
-
-https://wiki.linuxaudio.org/apps/categories/alsa_seq
-
-
-fw anduvo despues de instalar esto linux-firewire-utils
-ecasound -c -f:f32_le,2,48000 -i jack -o jack,system -G:jack
-
-alsa_out -j ploop -d ploop
-ffmpeg -f alsa -ac 2 -ar 48000 -i ploop out.wav
-
-ffmpeg -f jack -i ffmpeg -y out.wav
-ffmpeg -i menos.wav -codec:a libmp3lame -qscale:a 2 menos.mp3
-sox out.wav menos.wav trim 8 148
-
-http://www.freesoundvault.com/sounds/drums/kits/80sAcDanceDrums.sf2
-
-http://www.somascape.org/midi/tech/spec.html#usx7F06
-
-http://jackctlmmc.sourceforge.net/
-https://sourceforge.net/projects/jackctlmmc/
-https://wiki.linuxaudio.org/apps/all/gjacktransport
-
-https://github.com/swesterfeld/liquidsfz
+Las grabaciones de instrumentos no están acá: `mesa/README.md` dice cuáles son y de dónde salen.

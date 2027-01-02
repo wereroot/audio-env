@@ -1,0 +1,695 @@
+/
+s p 1 on
+/
+s p 1 ch 1
+/
+s p 1 add off
+/
+s p 1 pad on
+/
+s p 1 pad wa psi
+/
+s p 1 pad wa ba par 38
+/
+s p 1 pad wa h 2 amp 92
+/
+s p 1 pad wa h 3 amp 70
+/
+s p 1 pad wa h 7 amp 88
+/
+s p 1 pad wa h 11 amp 80
+/
+s p 1 pad wa ap
+/
+s p 1 pad ov po sh
+/
+s p 1 pad ov f 90
+/
+s p 1 pad ov s 70
+/
+s p 1 pad wi 40
+/
+s p 1 pad ba 300
+/
+s p 1 pad bu 9000
+/
+s p 1 pad xf 700
+/
+s p 1 pad rwd 24
+/
+s p 1 pad rwb 40
+/
+s p 1 pad rwf 30
+/
+s p 1 pad env am a t 0
+/
+s p 1 pad env am d t 74
+/
+s p 1 pad env am s 0
+/
+s p 1 pad env am r t 70
+/
+s p 1 pad ap
+/
+s p 1 vol 92
+/
+s p 2 on
+/
+s p 2 ch 2
+/
+s p 2 add off
+/
+s p 2 pad on
+/
+s p 2 pad wa che
+/
+s p 2 pad wa ba par 70
+/
+s p 2 pad wa ap
+/
+s p 2 pad ba 120
+/
+s p 2 pad env am a t 8
+/
+s p 2 pad env am d t 88
+/
+s p 2 pad env am s 20
+/
+s p 2 pad env am r t 60
+/
+s p 2 pad fil ce 40
+/
+s p 2 pad ap
+/
+s p 2 vol 96
+/
+/
+s p 3 on
+/
+s p 3 ch 3
+/
+s p 3 add off
+/
+s p 3 pad on
+/
+s p 3 pad wa che
+/
+s p 3 pad wa ba par 104
+/
+s p 3 pad wa h 2 amp 100
+/
+s p 3 pad wa h 5 amp 96
+/
+s p 3 pad wa h 9 amp 90
+/
+s p 3 pad wa h 14 amp 84
+/
+s p 3 pad wa ap
+/
+s p 3 pad ba 70
+/
+s p 3 pad env am a t 0
+/
+s p 3 pad env am d t 58
+/
+s p 3 pad env am s 0
+/
+s p 3 pad env am r t 40
+/
+s p 3 pad fil ce 78
+/
+s p 3 pad ap
+/
+s p 3 vol 92
+/
+s p 4 on
+/
+s p 4 ch 4
+/
+s p 4 add off
+/
+s p 4 pad on
+/
+s p 4 pad wa psi
+/
+s p 4 pad wa ba par 22
+/
+s p 4 pad wa h 3 amp 86
+/
+s p 4 pad wa h 5 amp 74
+/
+s p 4 pad wa h 8 amp 90
+/
+s p 4 pad wa h 13 amp 72
+/
+s p 4 pad wa ap
+/
+s p 4 pad ba 180
+/
+s p 4 pad env am a t 0
+/
+s p 4 pad env am d t 66
+/
+s p 4 pad env am s 6
+/
+s p 4 pad env am r t 64
+/
+s p 4 pad fil ce 70
+/
+s p 4 pad ap
+/
+s p 4 vol 94
+/
+s p 5 on
+/
+s p 5 ch 5
+/
+s p 5 add off
+/
+s p 5 pad on
+/
+s p 5 pad wa psi
+/
+s p 5 pad wa ba par 60
+/
+s p 5 pad wa h 2 amp 80
+/
+s p 5 pad wa h 4 amp 78
+/
+s p 5 pad wa ap
+/
+s p 5 pad ba 1400
+/
+s p 5 pad env am a t 46
+/
+s p 5 pad env am d t 80
+/
+s p 5 pad env am s 50
+/
+s p 5 pad env am r t 82
+/
+s p 5 pad fil ce 62
+/
+s p 5 pad ap
+/
+s p 5 vol 88
+/
+s p 6 on
+/
+s p 6 ch 6
+/
+s p 6 add off
+/
+s p 6 pad on
+/
+s p 6 pad wa che
+/
+s p 6 pad wa ba par 40
+/
+s p 6 pad wa h 2 amp 98
+/
+s p 6 pad wa h 3 amp 84
+/
+s p 6 pad wa ap
+/
+s p 6 pad ba 60
+/
+s p 6 pad env am a t 12
+/
+s p 6 pad env am d t 70
+/
+s p 6 pad env am s 70
+/
+s p 6 pad env am r t 58
+/
+s p 6 pad fil ce 34
+/
+s p 6 pad ap
+/
+s p 6 vol 90
+/
+s p 6 pan 64
+/
+s p 7 on
+/
+s p 7 ch 7
+/
+s p 7 add off
+/
+s p 7 pad on
+/
+s p 7 pad wa psi
+/
+s p 7 pad wa ba par 84
+/
+s p 7 pad wa h 3 amp 92
+/
+s p 7 pad wa h 5 amp 86
+/
+s p 7 pad wa h 7 amp 80
+/
+s p 7 pad wa ap
+/
+s p 7 pad ba 110
+/
+s p 7 pad env am a t 18
+/
+s p 7 pad env am d t 64
+/
+s p 7 pad env am s 78
+/
+s p 7 pad env am r t 50
+/
+s p 7 pad fil ce 52
+/
+s p 7 pad ap
+/
+s p 7 vol 82
+/
+s p 7 pan 40
+/
+s p 8 on
+/
+s p 8 ch 8
+/
+s p 8 add off
+/
+s p 8 pad on
+/
+s p 8 pad wa che
+/
+s p 8 pad wa ba par 62
+/
+s p 8 pad wa h 3 amp 100
+/
+s p 8 pad wa h 5 amp 92
+/
+s p 8 pad wa h 7 amp 84
+/
+s p 8 pad wa ap
+/
+s p 8 pad ba 45
+/
+s p 8 pad env am a t 22
+/
+s p 8 pad env am d t 60
+/
+s p 8 pad env am s 84
+/
+s p 8 pad env am r t 46
+/
+s p 8 pad fil ce 66
+/
+s p 8 pad ap
+/
+s p 8 vol 76
+/
+s p 8 pan 88
+/
+s p 9 on
+/
+s p 9 ch 9
+/
+s p 9 add off
+/
+s p 9 pad on
+/
+s p 9 pad wa psi
+/
+s p 9 pad wa ba par 30
+/
+s p 9 pad wa h 2 amp 96
+/
+s p 9 pad wa h 4 amp 90
+/
+s p 9 pad wa h 6 amp 82
+/
+s p 9 pad wa ap
+/
+s p 9 pad ba 240
+/
+s p 9 pad env am a t 30
+/
+s p 9 pad env am d t 70
+/
+s p 9 pad env am s 60
+/
+s p 9 pad env am r t 60
+/
+s p 9 pad fil ce 48
+/
+s p 9 pad ap
+/
+s p 9 vol 80
+/
+s p 9 pan 52
+/
+s p 10 on
+/
+s p 10 ch 10
+/
+s p 10 add off
+/
+s p 10 pad on
+/
+s p 10 pad wa psi
+/
+s p 10 pad wa ba par 18
+/
+s p 10 pad wa h 6 amp 92
+/
+s p 10 pad wa h 11 amp 86
+/
+s p 10 pad wa h 17 amp 76
+/
+s p 10 pad wa ap
+/
+s p 10 pad ba 90
+/
+s p 10 pad env am a t 0
+/
+s p 10 pad env am d t 72
+/
+s p 10 pad env am s 0
+/
+s p 10 pad env am r t 70
+/
+s p 10 pad fil ce 86
+/
+s p 10 pad ap
+/
+s p 10 vol 78
+/
+s p 10 pan 30
+/
+s p 11 on
+/
+s p 11 ch 11
+/
+s p 11 add off
+/
+s p 11 pad on
+/
+s p 11 pad wa psi
+/
+s p 11 pad wa ba par 12
+/
+s p 11 pad wa h 9 amp 90
+/
+s p 11 pad wa h 14 amp 80
+/
+s p 11 pad wa ap
+/
+s p 11 pad ba 420
+/
+s p 11 pad env am a t 0
+/
+s p 11 pad env am d t 60
+/
+s p 11 pad env am s 0
+/
+s p 11 pad env am r t 74
+/
+s p 11 pad fil ce 96
+/
+s p 11 pad ap
+/
+s p 11 vol 72
+/
+s p 11 pan 100
+/
+s p 12 on
+/
+s p 12 ch 12
+/
+s p 12 add off
+/
+s p 12 pad on
+/
+s p 12 pad wa che
+/
+s p 12 pad wa ba par 76
+/
+s p 12 pad wa h 2 amp 90
+/
+s p 12 pad wa h 6 amp 86
+/
+s p 12 pad wa ap
+/
+s p 12 pad ba 150
+/
+s p 12 pad env am a t 8
+/
+s p 12 pad env am d t 68
+/
+s p 12 pad env am s 50
+/
+s p 12 pad env am r t 58
+/
+s p 12 pad fil ce 44
+/
+s p 12 pad ap
+/
+s p 12 vol 82
+/
+s p 12 pan 24
+/
+s p 13 on
+/
+s p 13 ch 13
+/
+s p 13 add off
+/
+s p 13 pad on
+/
+s p 13 pad wa psi
+/
+s p 13 pad wa ba par 98
+/
+s p 13 pad wa h 4 amp 94
+/
+s p 13 pad wa h 7 amp 88
+/
+s p 13 pad wa h 10 amp 78
+/
+s p 13 pad wa ap
+/
+s p 13 pad ba 70
+/
+s p 13 pad env am a t 4
+/
+s p 13 pad env am d t 62
+/
+s p 13 pad env am s 40
+/
+s p 13 pad env am r t 52
+/
+s p 13 pad fil ce 74
+/
+s p 13 pad ap
+/
+s p 13 vol 76
+/
+s p 13 pan 104
+/
+s p 14 on
+/
+s p 14 ch 14
+/
+s p 14 add off
+/
+s p 14 pad on
+/
+s p 14 pad wa psi
+/
+s p 14 pad wa ba par 46
+/
+s p 14 pad wa h 5 amp 96
+/
+s p 14 pad wa h 8 amp 88
+/
+s p 14 pad wa ap
+/
+s p 14 pad ba 300
+/
+s p 14 pad env am a t 2
+/
+s p 14 pad env am d t 66
+/
+s p 14 pad env am s 10
+/
+s p 14 pad env am r t 66
+/
+s p 14 pad fil ce 82
+/
+s p 14 pad ap
+/
+s p 14 vol 74
+/
+s p 14 pan 14
+/
+s p 15 on
+/
+s p 15 ch 15
+/
+s p 15 add off
+/
+s p 15 pad on
+/
+s p 15 pad wa che
+/
+s p 15 pad wa ba par 28
+/
+s p 15 pad wa h 3 amp 88
+/
+s p 15 pad wa h 8 amp 84
+/
+s p 15 pad wa h 12 amp 78
+/
+s p 15 pad wa ap
+/
+s p 15 pad ba 520
+/
+s p 15 pad env am a t 34
+/
+s p 15 pad env am d t 78
+/
+s p 15 pad env am s 40
+/
+s p 15 pad env am r t 76
+/
+s p 15 pad fil ce 58
+/
+s p 15 pad ap
+/
+s p 15 vol 68
+/
+s p 15 pan 114
+/
+s p 16 on
+/
+s p 16 ch 16
+/
+s p 16 add off
+/
+s p 16 pad on
+/
+s p 16 pad wa psi
+/
+s p 16 pad wa ba par 8
+/
+s p 16 pad wa h 7 amp 90
+/
+s p 16 pad wa h 13 amp 84
+/
+s p 16 pad wa h 19 amp 74
+/
+s p 16 pad wa ap
+/
+s p 16 pad ba 160
+/
+s p 16 pad env am a t 0
+/
+s p 16 pad env am d t 58
+/
+s p 16 pad env am s 0
+/
+s p 16 pad env am r t 72
+/
+s p 16 pad fil ce 100
+/
+s p 16 pad ap
+/
+s p 16 vol 66
+/
+s p 16 pan 74
+/
+s p 14 pad wa che
+/
+s p 14 pad wa ba par 64
+/
+s p 14 pad wa h 2 amp 104
+/
+s p 14 pad wa h 3 amp 76
+/
+s p 14 pad wa h 5 amp 94
+/
+s p 14 pad wa h 7 amp 80
+/
+s p 14 pad wa h 8 amp 64
+/
+s p 14 pad wa ap
+/
+s p 14 pad ba 48
+/
+s p 14 pad env am a t 0
+/
+s p 14 pad env am d t 60
+/
+s p 14 pad env am s 0
+/
+s p 14 pad env am r t 52
+/
+s p 14 pad fil ce 62
+/
+s p 14 pad ap
+/
+s p 11 pad wa psi
+/
+s p 11 pad wa ba par 88
+/
+s p 11 pad wa h 3 amp 102
+/
+s p 11 pad wa h 5 amp 84
+/
+s p 11 pad wa h 9 amp 64
+/
+s p 11 pad wa h 14 amp 64
+/
+s p 11 pad wa ap
+/
+s p 11 pad ba 30
+/
+s p 11 pad env am a t 3
+/
+s p 11 pad env am d t 54
+/
+s p 11 pad env am s 0
+/
+s p 11 pad env am r t 46
+/
+s p 11 pad fil ce 68
+/
+s p 11 pad ap
+/
+s p 9 pad wa che
+/
+s p 9 pad wa ba par 96
+/
+s p 9 pad wa h 2 amp 92
+/
+s p 9 pad wa h 3 amp 100
+/
+s p 9 pad wa h 4 amp 70
+/
+s p 9 pad wa h 6 amp 64
+/
+s p 9 pad wa ap
+/
+s p 9 pad ba 40
+/
+s p 9 pad env am a t 8
+/
+s p 9 pad env am d t 62
+/
+s p 9 pad env am s 44
+/
+s p 9 pad env am r t 44
+/
+s p 9 pad fil ce 58
+/
+s p 9 pad ap
+/
+/
+s p 4 off
+/

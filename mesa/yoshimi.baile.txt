@@ -1,0 +1,17 @@
+# program  volume  sound of bancos/yoshimi-baile  channel of the desk
+1   104 bajo       bajo
+2    90 organo     teclas
+3   102 sierras    teclas
+4   108 guitarra   figura
+5   119 twang      figura
+6    84 solo       figura
+7    81 bronce     teclas
+8   103 tronco     bajo
+9   106 rhodes     teclas
+10   84 campana    figura
+11   89 bajo_ola   bajo
+12   99 acordeon   figura
+13  127 estrellas  efectos
+14  117 burbuja    efectos
+15  112 muteada    figura
+16   88 acida      figura

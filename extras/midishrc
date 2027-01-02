@@ -1,5 +1,5 @@
 # Load
-import "/root/Varios/output.mid"
+import "output.mid"
 
 # DISPOSITIVOS
 dnew 1  "FLUID Synth (fluidsynthmidi)" wo

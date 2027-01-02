@@ -1,0 +1,12 @@
+# program  volume  sound of bancos/yoshimi-estudio  channel of the desk
+1   112 bajo       bajo
+2    62 teclas     teclas
+3    84 pulsada    teclas
+4    89 ranas      efectos
+5    51 marciano   efectos
+6   111 burbuja    efectos
+7   108 boing      efectos
+8    80 glitch     efectos
+9   125 radio      efectos
+10  118 ovni       efectos
+11  127 estrellas  efectos

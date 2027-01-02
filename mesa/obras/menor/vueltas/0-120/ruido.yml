@@ -1,0 +1,134 @@
+# ruido.yml: written by escribe.py. Piece, part, section, chord, bar
+nombre: 'ruido'
+complementos: 'enchufes.py'
+base: &base
+  BPMs: [ 120 ]
+  programas: [ 0 ]
+  metro: 4/4
+  letras: [ '-' ]
+  registro: [48, 55, 60, 64, 69, 76]
+  alturas: [1]
+  duraciones: [1]
+  dinamicas: [0]
+  fluctuar: { dinamicas: 0.05 }
+unidades:
+  calla: { <<: *base, alturas: [1], duraciones: [4], dinamicas: [0.0] }
+  largo__radio: { <<: *base, alturas: [2, 1], duraciones: [3.5, 0.5], dinamicas: [0.284, 0.0], programas: [9] }
+  largo__estrellas: { <<: *base, alturas: [2, 1], duraciones: [3.5, 0.5], dinamicas: [0.284, 0.0], programas: [11] }
+  sube__burbuja: { <<: *base, alturas: [1, 2, 3, 4, 5, 6, 1], duraciones: [0.25, 0.25, 0.25, 0.25, 0.25, 0.75, 2], dinamicas: [0.172, 0.198, 0.215, 0.241, 0.267, 0.31, 0.0], programas: [6] }
+  largo__ovni: { <<: *base, alturas: [2, 1], duraciones: [3.5, 0.5], dinamicas: [0.284, 0.0], programas: [10] }
+  abre_1_lam: { forma: [calla, calla] }
+  abre_2_rem: { forma: [calla, calla] }
+  abre_3_do: { forma: [calla, calla] }
+  abre_4_rem: { forma: [calla, calla] }
+  s_abre: { forma: [abre_1_lam, abre_2_rem, abre_3_do, abre_4_rem] }
+  A1_1_lam: { forma: [calla, calla] }
+  A1_2_rem: { forma: [calla, calla] }
+  A1_3_do: { forma: [calla, calla] }
+  A1_4_rem: { forma: [calla, calla] }
+  A1_5_lam: { forma: [calla, calla] }
+  A1_6_rem: { forma: [calla, calla] }
+  A1_7_do: { forma: [calla, calla] }
+  A1_8_rem: { forma: [calla, largo__radio] }
+  s_A1: { forma: [A1_1_lam, A1_2_rem, A1_3_do, A1_4_rem, A1_5_lam, A1_6_rem, A1_7_do, A1_8_rem] }
+  B1_1_rem: { forma: [calla] }
+  B1_2_lam: { forma: [calla] }
+  B1_3_sol: { forma: [calla] }
+  B1_4_lam: { forma: [calla] }
+  B1_5_rem: { forma: [calla] }
+  B1_6_lam: { forma: [calla] }
+  B1_7_sol: { forma: [calla] }
+  B1_8_lam: { forma: [calla] }
+  B1_9_rem: { forma: [calla] }
+  B1_10_lam: { forma: [calla] }
+  B1_11_sol: { forma: [calla] }
+  B1_12_lam: { forma: [calla] }
+  B1_13_rem: { forma: [calla] }
+  B1_14_lam: { forma: [calla] }
+  B1_15_sol: { forma: [calla] }
+  B1_16_lam: { forma: [calla] }
+  s_B1: { forma: [B1_1_rem, B1_2_lam, B1_3_sol, B1_4_lam, B1_5_rem, B1_6_lam, B1_7_sol, B1_8_lam, B1_9_rem, B1_10_lam, B1_11_sol, B1_12_lam, B1_13_rem, B1_14_lam, B1_15_sol, B1_16_lam] }
+  B2_1_rem: { forma: [calla] }
+  B2_2_lam: { forma: [calla] }
+  B2_3_sol: { forma: [calla] }
+  B2_4_lam: { forma: [calla] }
+  B2_5_rem: { forma: [calla] }
+  B2_6_lam: { forma: [calla] }
+  B2_7_sol: { forma: [calla] }
+  B2_8_lam: { forma: [calla] }
+  B2_9_rem: { forma: [calla] }
+  B2_10_lam: { forma: [calla] }
+  B2_11_sol: { forma: [calla] }
+  B2_12_lam: { forma: [calla] }
+  B2_13_rem: { forma: [calla] }
+  B2_14_lam: { forma: [calla] }
+  B2_15_sol: { forma: [calla] }
+  B2_16_lam: { forma: [calla] }
+  s_B2: { forma: [B2_1_rem, B2_2_lam, B2_3_sol, B2_4_lam, B2_5_rem, B2_6_lam, B2_7_sol, B2_8_lam, B2_9_rem, B2_10_lam, B2_11_sol, B2_12_lam, B2_13_rem, B2_14_lam, B2_15_sol, B2_16_lam] }
+  A2_1_lam: { forma: [calla, calla] }
+  A2_2_rem: { forma: [calla, calla] }
+  A2_3_do: { forma: [calla, calla] }
+  A2_4_rem: { forma: [calla, calla] }
+  A2_5_lam: { forma: [calla, calla] }
+  A2_6_rem: { forma: [calla, calla] }
+  A2_7_do: { forma: [calla, largo__estrellas] }
+  A2_8_rem: { forma: [calla, calla] }
+  s_A2: { forma: [A2_1_lam, A2_2_rem, A2_3_do, A2_4_rem, A2_5_lam, A2_6_rem, A2_7_do, A2_8_rem] }
+  B3_1_rem: { forma: [calla] }
+  B3_2_lam: { forma: [calla] }
+  B3_3_sol: { forma: [calla] }
+  B3_4_lam: { forma: [calla] }
+  B3_5_rem: { forma: [calla] }
+  B3_6_lam: { forma: [calla] }
+  B3_7_sol: { forma: [calla] }
+  B3_8_lam: { forma: [calla] }
+  B3_9_rem: { forma: [calla] }
+  B3_10_lam: { forma: [calla] }
+  B3_11_sol: { forma: [calla] }
+  B3_12_lam: { forma: [calla] }
+  B3_13_rem: { forma: [calla] }
+  B3_14_lam: { forma: [calla] }
+  B3_15_sol: { forma: [calla] }
+  B3_16_lam: { forma: [sube__burbuja] }
+  s_B3: { forma: [B3_1_rem, B3_2_lam, B3_3_sol, B3_4_lam, B3_5_rem, B3_6_lam, B3_7_sol, B3_8_lam, B3_9_rem, B3_10_lam, B3_11_sol, B3_12_lam, B3_13_rem, B3_14_lam, B3_15_sol, B3_16_lam] }
+  C1_1_rem: { forma: [calla, calla, calla, calla] }
+  C1_2_do: { forma: [calla, calla, calla, calla] }
+  C1_3_fa: { forma: [calla, calla, calla, calla] }
+  C1_4_do: { forma: [calla, calla, calla, calla] }
+  s_C1: { forma: [C1_1_rem, C1_2_do, C1_3_fa, C1_4_do] }
+  B4_1_rem: { forma: [calla] }
+  B4_2_lam: { forma: [calla] }
+  B4_3_sol: { forma: [calla] }
+  B4_4_lam: { forma: [calla] }
+  B4_5_rem: { forma: [calla] }
+  B4_6_lam: { forma: [calla] }
+  B4_7_sol: { forma: [calla] }
+  B4_8_lam: { forma: [calla] }
+  B4_9_rem: { forma: [calla] }
+  B4_10_lam: { forma: [calla] }
+  B4_11_sol: { forma: [calla] }
+  B4_12_lam: { forma: [calla] }
+  B4_13_rem: { forma: [calla] }
+  B4_14_lam: { forma: [calla] }
+  B4_15_sol: { forma: [calla] }
+  B4_16_lam: { forma: [calla] }
+  s_B4: { forma: [B4_1_rem, B4_2_lam, B4_3_sol, B4_4_lam, B4_5_rem, B4_6_lam, B4_7_sol, B4_8_lam, B4_9_rem, B4_10_lam, B4_11_sol, B4_12_lam, B4_13_rem, B4_14_lam, B4_15_sol, B4_16_lam] }
+  A3_1_lam: { forma: [calla, calla] }
+  A3_2_rem: { forma: [calla, calla] }
+  A3_3_do: { forma: [calla, calla] }
+  A3_4_rem: { forma: [calla, calla] }
+  A3_5_lam: { forma: [calla, calla] }
+  A3_6_rem: { forma: [calla, largo__ovni] }
+  A3_7_do: { forma: [calla, calla] }
+  A3_8_rem: { forma: [calla, calla] }
+  s_A3: { forma: [A3_1_lam, A3_2_rem, A3_3_do, A3_4_rem, A3_5_lam, A3_6_rem, A3_7_do, A3_8_rem] }
+  cierra_1_lam: { forma: [calla, calla] }
+  cierra_2_rem: { forma: [calla, calla] }
+  cierra_3_do: { forma: [calla, calla] }
+  cierra_4_rem: { forma: [calla, calla] }
+  s_cierra: { forma: [cierra_1_lam, cierra_2_rem, cierra_3_do, cierra_4_rem] }
+  entrada: { forma: [s_abre] }
+  abba: { forma: [s_A1, s_B1, s_B2, s_A2] }
+  bcba: { forma: [s_B3, s_C1, s_B4, s_A3] }
+  salida: { forma: [s_cierra] }
+forma: [ entrada, abba, bcba, salida ]

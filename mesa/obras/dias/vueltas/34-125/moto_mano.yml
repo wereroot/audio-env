@@ -1,0 +1,82 @@
+# moto_mano.yml: written by escribe.py; the plan is the same in every track
+nombre: 'moto_mano'
+complementos: 'enchufes.py'
+base: &base
+  BPMs: [ 122 ]
+  programas: [ 0 ]
+  metro: 4/4
+  letras: [ '-' ]
+  registro: [55, 58, 62, 65]
+  alturas: [1]
+  duraciones: [1]
+  dinamicas: [0]
+  fluctuar: { dinamicas: 0.05 }
+unidades:
+  calla: { <<: *base, duraciones: [4], dinamicas: [0.0] }
+  dice__manos: { <<: *base, alturas: [1, 3, 2, 4, 1, 2], duraciones: [0.75, 0.25, 0.5, 1, 0.75, 0.75], dinamicas: [0.0, 0.237, 0.172, 0.0, 0.258, 0.198], programas: [60] }
+  sigue__manos: { <<: *base, alturas: [2, 1, 3, 3, 4], duraciones: [0.5, 1, 0.25, 0.75, 1.5], dinamicas: [0.215, 0.0, 0.258, 0.172, 0.0], programas: [60] }
+  pregunta__manos: { <<: *base, alturas: [4, 3, 2, 1, 2], duraciones: [1.25, 0.25, 0.5, 1, 1], dinamicas: [0.0, 0.189, 0.258, 0.215, 0.0], programas: [60] }
+  pregunta__mano_madera: { <<: *base, alturas: [4, 3, 2, 1, 2], duraciones: [1.25, 0.25, 0.5, 1, 1], dinamicas: [0.0, 0.189, 0.258, 0.215, 0.0], programas: [61] }
+  dice__mano_madera: { <<: *base, alturas: [1, 3, 2, 4, 1, 2], duraciones: [0.75, 0.25, 0.5, 1, 0.75, 0.75], dinamicas: [0.0, 0.237, 0.172, 0.0, 0.258, 0.198], programas: [61] }
+  sigue__mano_madera: { <<: *base, alturas: [2, 1, 3, 3, 4], duraciones: [0.5, 1, 0.25, 0.75, 1.5], dinamicas: [0.215, 0.0, 0.258, 0.172, 0.0], programas: [61] }
+  llega0__manos: { <<: *base, alturas: [1, 3, 3, 3, 4, 2], duraciones: [0.5, 0.25, 0.75, 0.25, 0.25, 2.0], dinamicas: [0.258, 0.181, 0.215, 0.181, 0.206, 0.275], programas: [60] }
+  llega1__manos: { <<: *base, alturas: [1, 3, 3, 4, 3, 2, 1], duraciones: [0.5, 0.25, 0.5, 0.25, 0.5, 0.5, 1.5], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], programas: [60] }
+  llega2__manos: { <<: *base, alturas: [4, 4, 2, 1, 2, 1], duraciones: [0.25, 0.25, 0.5, 0.5, 0.5, 2.0], dinamicas: [0.198, 0.181, 0.249, 0.198, 0.215, 0.258], programas: [60] }
+  llega3__manos: { <<: *base, alturas: [1, 2, 1], duraciones: [0.75, 0.25, 3.0], dinamicas: [0.0, 0.0, 0.0], programas: [60] }
+  llega4__manos: { <<: *base, alturas: [1, 3, 3, 3, 4, 2], duraciones: [0.5, 0.25, 0.75, 0.25, 0.25, 2.0], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], programas: [60] }
+  llega5__manos: { <<: *base, alturas: [1, 3, 3, 4, 3, 2, 1], duraciones: [0.5, 0.25, 0.5, 0.25, 0.5, 0.5, 1.5], dinamicas: [0.249, 0.181, 0.215, 0.258, 0.215, 0.198, 0.232], programas: [60] }
+  llega6__manos: { <<: *base, alturas: [4, 4, 2, 1, 2, 1], duraciones: [0.25, 0.25, 0.5, 0.5, 0.5, 2.0], dinamicas: [0.198, 0.181, 0.249, 0.198, 0.215, 0.258], programas: [60] }
+  llega7__manos: { <<: *base, alturas: [1, 2, 1], duraciones: [0.75, 0.25, 3.0], dinamicas: [0.215, 0.181, 0.241], programas: [60] }
+  gira0__mano_parche: { <<: *base, alturas: [1, 3, 3, 3, 4, 2], duraciones: [0.5003, 0.2504, 0.752, 0.251, 0.2511, 2.0142], dinamicas: [0.258, 0.181, 0.215, 0.181, 0.206, 0.275], programas: [62] }
+  gira1__mano_parche: { <<: *base, alturas: [1, 3, 3, 4, 3, 2, 1], duraciones: [0.505, 0.2527, 0.5058, 0.2531, 0.5065, 0.5071, 1.524], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], programas: [62] }
+  gira2__mano_parche: { <<: *base, alturas: [4, 4, 2, 1, 2, 1], duraciones: [0.2544, 0.2545, 0.5093, 0.5097, 0.51, 2.0432], dinamicas: [0.198, 0.181, 0.249, 0.198, 0.215, 0.258], programas: [62] }
+  gira3__mano_parche: { <<: *base, alturas: [1, 2, 1], duraciones: [0.7673, 0.2558, 3.0726], dinamicas: [0.0, 0.0, 0.0], programas: [62] }
+  gira4__mano_parche: { <<: *base, alturas: [1, 3, 3, 3, 4, 2], duraciones: [0.5123, 0.2561, 0.7683, 0.256, 0.2561, 2.0469], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], programas: [62] }
+  gira5__mano_parche: { <<: *base, alturas: [1, 3, 3, 4, 3, 2, 1], duraciones: [0.5112, 0.2555, 0.5108, 0.2553, 0.5104, 0.51, 1.5279], dinamicas: [0.249, 0.181, 0.215, 0.258, 0.215, 0.198, 0.232], programas: [62] }
+  gira6__mano_parche: { <<: *base, alturas: [4, 4, 2, 1, 2, 1], duraciones: [0.2543, 0.2541, 0.5081, 0.5075, 0.5071, 2.0231], dinamicas: [0.198, 0.181, 0.249, 0.198, 0.215, 0.258], programas: [62] }
+  gira7__mano_parche: { <<: *base, alturas: [1, 2, 1], duraciones: [0.7564, 0.2518, 3.0108], dinamicas: [0.215, 0.181, 0.241], programas: [62] }
+  gira8__manos: { <<: *base, alturas: [1, 3, 3, 3, 4, 2], duraciones: [0.4997, 0.2496, 0.748, 0.249, 0.2489, 1.9858], dinamicas: [0.258, 0.181, 0.215, 0.181, 0.206, 0.275], programas: [60] }
+  gira9__manos: { <<: *base, alturas: [1, 3, 3, 4, 3, 2, 1], duraciones: [0.495, 0.2473, 0.4942, 0.2469, 0.4935, 0.4929, 1.476], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], programas: [60] }
+  gira10__manos: { <<: *base, alturas: [4, 4, 2, 1, 2, 1], duraciones: [0.2456, 0.2455, 0.4907, 0.4903, 0.49, 1.9568], dinamicas: [0.198, 0.181, 0.249, 0.198, 0.215, 0.258], programas: [60] }
+  gira11__manos: { <<: *base, alturas: [1, 2, 1], duraciones: [0.7327, 0.2442, 2.9274], dinamicas: [0.0, 0.0, 0.0], programas: [60] }
+  gira12__manos: { <<: *base, alturas: [1, 3, 3, 3, 4, 2], duraciones: [0.4877, 0.2439, 0.7317, 0.244, 0.2439, 1.9531], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], programas: [60] }
+  gira13__manos: { <<: *base, alturas: [1, 3, 3, 4, 3, 2, 1], duraciones: [0.4888, 0.2445, 0.4892, 0.2447, 0.4896, 0.49, 1.4721], dinamicas: [0.249, 0.181, 0.215, 0.258, 0.215, 0.198, 0.232], programas: [60] }
+  gira14__manos: { <<: *base, alturas: [4, 4, 2, 1, 2, 1], duraciones: [0.2457, 0.2459, 0.4919, 0.4925, 0.4929, 1.9769], dinamicas: [0.198, 0.181, 0.249, 0.198, 0.215, 0.258], programas: [60] }
+  gira15__manos: { <<: *base, alturas: [1, 2, 1], duraciones: [0.7436, 0.2482, 2.9892], dinamicas: [0.215, 0.181, 0.241], programas: [60] }
+  motor0__manos: { <<: *base, alturas: [1, 3, 3, 3, 4, 2], duraciones: [0.5, 0.25, 0.75, 0.25, 0.25, 2.0], dinamicas: [0.258, 0.181, 0.215, 0.181, 0.206, 0.275], programas: [60] }
+  motor1__manos: { <<: *base, alturas: [1, 3, 3, 4, 3, 2, 1], duraciones: [0.5, 0.25, 0.5, 0.25, 0.5, 0.5, 1.5], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], programas: [60] }
+  motor2__manos: { <<: *base, alturas: [4, 4, 2, 1, 2, 1], duraciones: [0.25, 0.25, 0.5, 0.5, 0.5, 2.0], dinamicas: [0.198, 0.181, 0.249, 0.198, 0.215, 0.258], programas: [60] }
+  motor3__manos: { <<: *base, alturas: [1, 2, 1], duraciones: [0.75, 0.25, 3.0], dinamicas: [0.0, 0.0, 0.0], programas: [60] }
+  motor4__manos: { <<: *base, alturas: [1, 3, 3, 3, 4, 2], duraciones: [0.5, 0.25, 0.75, 0.25, 0.25, 2.0], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], programas: [60] }
+  motor5__manos: { <<: *base, alturas: [1, 3, 3, 4, 3, 2, 1], duraciones: [0.5, 0.25, 0.5, 0.25, 0.5, 0.5, 1.5], dinamicas: [0.249, 0.181, 0.215, 0.258, 0.215, 0.198, 0.232], programas: [60] }
+  motor6__manos: { <<: *base, alturas: [4, 4, 2, 1, 2, 1], duraciones: [0.25, 0.25, 0.5, 0.5, 0.5, 2.0], dinamicas: [0.198, 0.181, 0.249, 0.198, 0.215, 0.258], programas: [60] }
+  motor7__manos: { <<: *base, alturas: [1, 2, 1], duraciones: [0.75, 0.25, 3.0], dinamicas: [0.215, 0.181, 0.241], programas: [60] }
+  insiste0__mano_parche: { <<: *base, alturas: [1, 3, 3, 3, 4, 2], duraciones: [0.5006, 0.2508, 0.754, 0.2519, 0.2522, 2.0271], dinamicas: [0.258, 0.181, 0.215, 0.181, 0.206, 0.275], programas: [62] }
+  insiste1__mano_parche: { <<: *base, alturas: [1, 3, 3, 4, 3, 2, 1], duraciones: [0.5091, 0.2548, 0.5102, 0.2554, 0.5111, 0.5115, 1.5363], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], programas: [62] }
+  insiste2__mano_parche: { <<: *base, alturas: [4, 4, 2, 1, 2, 1], duraciones: [0.2561, 0.2562, 0.5121, 0.5119, 0.5115, 2.0406], dinamicas: [0.198, 0.181, 0.249, 0.198, 0.215, 0.258], programas: [62] }
+  insiste3__mano_parche: { <<: *base, alturas: [1, 2, 1], duraciones: [0.762, 0.2535, 3.0211], dinamicas: [0.0, 0.0, 0.0], programas: [62] }
+  insiste4__mano_parche: { <<: *base, alturas: [1, 3, 3, 3, 4, 2], duraciones: [0.4994, 0.2492, 0.746, 0.2481, 0.2478, 1.9729], dinamicas: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], programas: [62] }
+  insiste5__mano_parche: { <<: *base, alturas: [1, 3, 3, 4, 3, 2, 1], duraciones: [0.4909, 0.2452, 0.4898, 0.2446, 0.4889, 0.4885, 1.4637], dinamicas: [0.249, 0.181, 0.215, 0.258, 0.215, 0.198, 0.232], programas: [62] }
+  insiste6__mano_parche: { <<: *base, alturas: [4, 4, 2, 1, 2, 1], duraciones: [0.2439, 0.2438, 0.4879, 0.4881, 0.4885, 1.9594], dinamicas: [0.198, 0.181, 0.249, 0.198, 0.215, 0.258], programas: [62] }
+  insiste7__mano_parche: { <<: *base, alturas: [1, 2, 1], duraciones: [0.738, 0.2465, 2.9789], dinamicas: [0.215, 0.181, 0.241], programas: [62] }
+  s_puerta: { forma: [calla, calla, calla, calla, calla, calla, calla, calla] }
+  s_asoma: { forma: [calla, dice__manos, calla, sigue__manos, calla, pregunta__manos, calla, dice__manos] }
+  s_entra: { forma: [calla, pregunta__mano_madera, calla, dice__mano_madera, calla, sigue__mano_madera, calla, pregunta__mano_madera] }
+  s_llega: { forma: [llega0__manos, llega1__manos, llega2__manos, llega3__manos, llega4__manos, llega5__manos, llega6__manos, llega7__manos] }
+  s_camina: { forma: [calla, dice__manos, calla, sigue__manos, calla, pregunta__manos, calla, dice__manos] }
+  s_gira: { forma: [gira0__mano_parche, gira1__mano_parche, gira2__mano_parche, gira3__mano_parche, gira4__mano_parche, gira5__mano_parche, gira6__mano_parche, gira7__mano_parche] }
+  s_corre: { forma: [gira8__manos, gira9__manos, gira10__manos, gira11__manos, gira12__manos, gira13__manos, gira14__manos, gira15__manos] }
+  s_contesta: { forma: [calla, calla, calla, calla, calla, calla, calla, calla] }
+  s_hueco: { forma: [dice__manos, calla, calla, calla, sigue__manos, calla, calla, calla] }
+  s_espera: { forma: [calla, sigue__mano_madera, calla, pregunta__manos, calla, dice__mano_madera, calla, sigue__manos] }
+  s_vuelve: { forma: [calla, dice__manos, calla, sigue__manos, calla, pregunta__manos, calla, dice__manos] }
+  s_motor: { forma: [motor0__manos, motor1__manos, motor2__manos, motor3__manos, motor4__manos, motor5__manos, motor6__manos, motor7__manos] }
+  s_cruza: { forma: [calla, dice__manos, calla, sigue__manos, calla, pregunta__manos, calla, dice__manos] }
+  s_insiste: { forma: [insiste0__mano_parche, insiste1__mano_parche, insiste2__mano_parche, insiste3__mano_parche, insiste4__mano_parche, insiste5__mano_parche, insiste6__mano_parche, insiste7__mano_parche] }
+  s_afloja: { forma: [calla, dice__mano_madera, calla, calla, calla, sigue__mano_madera, calla, calla] }
+  s_queda: { forma: [dice__manos, calla, sigue__manos, calla, pregunta__manos, calla, calla, calla] }
+  planteo: { forma: [s_puerta, s_asoma, s_entra, s_llega] }
+  cuerpo: { forma: [s_camina, s_gira, s_corre, s_contesta] }
+  hueco_y_vuelta: { forma: [s_hueco, s_espera, s_vuelve, s_motor] }
+  salida: { forma: [s_cruza, s_insiste, s_afloja, s_queda] }
+forma: [ planteo, cuerpo, hueco_y_vuelta, salida ]

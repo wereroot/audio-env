@@ -2,7 +2,7 @@
 #dclktx  {}
 
 # DISPOSITIVOS
-#import "/root/output.mid"
+#import "output.mid"
 #dnew 0 "14:1" rw
 
 dnew 1 "FLUID Synth (fluidsynth)" wo
