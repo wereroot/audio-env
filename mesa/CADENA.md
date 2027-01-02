@@ -39,7 +39,7 @@ lista de notas: `comienzo duración altura velocity pista`, en segundos.
 ## 2. Quién toca y cómo
 
 - `toque.py`, la mano: el lugar de cada pista en el pulso, la frase de cuatro
-  compases y el roce. **Ninguna nota pasa de 49 de velocity.**
+  compases y el roce. **Ninguna nota pasa de 49 de velocity**; en `baile`, la caja y los platillos, de 80.
 - `orquesta.py`: le da cada nota a quien la toca, según el número que el
   árbol escribió en `programas`. Aplica
   también el tempo del conjunto (`TEMPO`), para que todos aflojen y vuelvan juntos.
@@ -50,9 +50,9 @@ Se generan los nueve a la vez, secos, en 48 kHz, estéreo y coma flotante: `N.CA
 
 | Canal | Quién lo hace |
 |---|---|
-| bombo, caja, chapa, manos | FluidSynth con `bata/bata.sf2`; los reparte **midish** |
-| bajo, teclas, efectos | Yoshimi |
-| figura | FluidSynth con `bancos/mesa.sf2`: lo que va adelante |
+| bombo, caja, chapa, manos | FluidSynth con `bata/bata-BANCO.sf2`; los reparte **midish** |
+| bajo, teclas, efectos | Yoshimi; el canal de cada sonido está en `yoshimi.BANCO.txt` |
+| figura | FluidSynth con `bancos/mesa.sf2`, o Yoshimi en el banco `baile`: lo que va adelante |
 | cuerdas | FluidSynth con `bancos/mesa.sf2`: los arcos y la voz grave |
 
 `rutea.py` pasa la batería a MIDI, toda por un canal, y midish la abre y la reparte

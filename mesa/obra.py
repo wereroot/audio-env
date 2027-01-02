@@ -35,5 +35,5 @@ fs=sorted(f'obras/{n}/{f}' for f in os.listdir(f'obras/{n}') if f.endswith('.yml
 subprocess.run([Y+'/.venv/bin/python',Y+'/yml2mid',*fs,'-o',o,'-c',''],env={**os.environ,'SEMILLA':sem},stdout=subprocess.DEVNULL,check=True)
 for s,l,p,v,t,c in sorted(lee(o+'.mid')):
     if v<=3: continue
-    if round(s*4)%2 and abs(s*4-round(s*4))<.02: s+=.012/q # a little swing: the weak sixteenths come 12 ms late, if they are on the grid
+    if not os.environ.get('DERECHO') and round(s*4)%2 and abs(s*4-round(s*4))<.02: s+=.012/q # a little swing: the weak sixteenths come 12 ms late, if they are on the grid
     print('%.4f %.4f %d %d %s %s'%(s*q,l*q,p,v,t,c))

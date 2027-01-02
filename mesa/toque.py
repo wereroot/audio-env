@@ -3,7 +3,7 @@ Each track is a player with a place on the beat, a hand that wanders slowly inst
 import sys,random,math
 q=60/float(sys.argv[1]); r=random.Random(11+int(__import__('os').environ.get('SEMILLA','0')))
 # track: (where it sits, ms; how far the hand wanders, ms; how much the phrase breathes; how often a weak note is only brushed)
-J=dict(ebm_bombo=(0,1,.05,0),ebm_caja=(7,2.5,.10,0),ebm_chapa=(-3,3,.22,.08),moto_mano=(3,3,.30,.12),ebm_bajo=(3,2,.14,0),can_pua=(-3,5,.26,0),moto_acorde=(3,2.5,.24,0),ebm_canto=(16,9,.35,0),ruido=(0,9,.2,0))
+J=dict(p_otra=(-2,3,.28,.10),arpegio=(4,3,.28,.06),p_bombo=(0,1,.05,0),p_caja=(6,2,.10,0),p_chapa=(-3,3,.22,.08),p_mano=(3,3,.30,.10),ebm_bombo=(0,1,.05,0),ebm_caja=(7,2.5,.10,0),ebm_chapa=(-3,3,.22,.08),moto_mano=(3,3,.30,.12),ebm_bajo=(3,2,.14,0),can_pua=(-3,5,.26,0),moto_acorde=(3,2.5,.12,0),ebm_canto=(16,9,.06,0),ruido=(0,9,.2,0))
 P={}
 for l in sys.stdin:
     s,d,p,v,t,*c=l.split(); P.setdefault(t,{}).setdefault(float(s),[]).append((int(p),float(d),float(v),c))

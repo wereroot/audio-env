@@ -2,7 +2,7 @@
 
 Estudio de sonido en la terminal. Todo sale de texto: árboles de
 [yml2mid](https://gitlab.com/lf3/yml2mid) que tocan FluidSynth y Yoshimi, y mezcla ecasound.
-Lo que importa está en `mesa/`. Leer primero `mesa/README.md` (qué hace cada archivo),
+La producción está en `mesa/`, tocar en vivo en `sesion/`, y lo aprendido de cada programa en `guias/`. Leer primero `mesa/README.md` (qué hace cada archivo),
 `mesa/CADENA.md` (la cadena y la mesa, con números) y la skill `.claude/skills/componer`.
 
 ## Lo básico

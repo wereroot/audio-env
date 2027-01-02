@@ -11,7 +11,8 @@
 # rooms LARGA CORTA; KIT all the drums, SALA how much room there is. EQ: the graphic equalizer of the whole, ten octaves from 31 Hz; mira.py says what it lacks. PLANA=1: no compressors. SUELTOS=1: no mix, each channel apart
 set -eu
 o=$1; export LADSPA_PATH="${LADSPA_PATH:-/usr/lib/ladspa}"; F=-f:f32_le,2,48000; nivel=${NIVEL:--10}; sala=${SALA:-0.35}; R='-f f32le -ar 48000 -ac 2'
-comp() { [ -n "${PLANA:-}" ] || python3 plug.py 5002091 "Attack threshold (G)=$1dB" "Ratio=$2" "Attack time (ms)=$3" "Release time (ms)=$4" "Knee (G)=-6dB" "Sidechain mode=1" "Sidechain reactivity (ms)=20"; }
+# with UN_COMPRESOR=1 only the one at the end of the desk works (fifth word "fin"): the whole mix together, nothing by channel, bus or band
+comp() { [ -n "${PLANA:-}" ] || { [ -n "${UN_COMPRESOR:-}" ] && [ "${5:-}" != fin ]; } || python3 plug.py 5002091 "Attack threshold (G)=$1dB" "Ratio=$2" "Attack time (ms)=$3" "Release time (ms)=$4" "Knee (G)=-6dB" "Sidechain mode=1" "Sidechain reactivity (ms)=20"; }
 lufs() { ffmpeg -nostdin -hide_banner "$@" -f null - 2>&1 | gawk '/^ +I:/ { i = $2 } END { print i }'; }
 mas() { gawk -v a="$1" -v b="$2" -v c="${3:-0}" 'BEGIN { print a + b + c }'; }
 junto() { z=; k=0; for x; do z="$z $R -i $o.$x.raw"; k=$((k + 1)); done; lufs $z -filter_complex "amix=inputs=$k:normalize=0,ebur128"; }
@@ -71,7 +72,7 @@ ecasound -q -z:nodb -z:mixmode,sum -b:1024 $C \
 	-a:b3 -efh:800 -efh:800 -efl:5000 -efl:5000 $(comp -28 1.6 15 180) -eadb:"${MEDIOA:-1}" \
 	-a:b4 -efh:5000 -efh:5000 $(comp -34 1.5 6 110) -eadb:"${AGUDO:-1.5}" \
 	-a:b1,b2,b3,b4 $F -o:loop,2 \
-	-a:master -i:loop,2 -el:Eq10X2,"${EQ:-0,0,0,0,0,0,0,0,0,0}" $(comp -20 2 30 200) $F -o:"$o.mez.raw" > work/mezcla.log 2>&1 || { tail -5 work/mezcla.log >&2; exit 1; }
+	-a:master -i:loop,2 -el:Eq10X2,"${EQ:-0,0,0,0,0,0,0,0,0,0}" $([ -n "${UN_COMPRESOR:-}" ] && comp -22 2.5 25 180 fin || comp -20 2 30 200) $F -o:"$o.mez.raw" > work/mezcla.log 2>&1 || { tail -5 work/mezcla.log >&2; exit 1; }
 [ "$(wc -c < "$o.mez.raw")" -gt 1000000 ] || { tail -5 work/mezcla.log >&2; exit 1; }
 # the limiter, twice: the second time with what the first one lacked to reach the level
 g=$(lufs $R -i "$o.mez.raw" -af ebur128 | gawk -v n="$nivel" '{ print n - $1 }')

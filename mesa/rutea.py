@@ -3,6 +3,9 @@ says. Writes work/NAME.kit.CHANNEL, one for each channel of the desk. Ticks of h
 import sys,os,struct,subprocess,tempfile
 o=sys.argv[1]; CANAL=['bombo','caja','chapa','manos']; T=1920 # ticks a second: 960 a quarter at 120
 N=sorted((round(float(s)*T),int(p),int(float(v))) for s,_,p,v in(l.split() for l in open(o+'.kit')))
+vistas={}
+for t,k,v in N: vistas[t//4,k]=max(v,vistas.get((t//4,k),(0,0))[0]),t
+N=sorted((t,k,v) for (_,k),(v,t) in vistas.items())
 sig={}; E=[]
 for t,p,v in reversed(N): # a hit ends before the next one of its key, or midish would take them for one
     f=min(t+384,sig.get(p,10**9)-2); sig[p]=t; E+=[(t,1,0x99,p,v),(max(t+1,f),0,0x89,p,0)]
