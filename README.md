@@ -80,3 +80,8 @@ CAPS, ffmpeg, gawk, Python 3 y un compilador de C. Probado en Alpine. Alpine no 
 reemplaza `sesion/conecta.c`.
 
 Las grabaciones de instrumentos no están acá: `mesa/README.md` dice cuáles son y de dónde salen.
+
+## Licencia
+
+[BSD de dos cláusulas](LICENSE), igual que yml2mid. Lo que es de otros y viene incluido conserva la suya: `extras/klick`,
+`extras/jack_midi_clock`, los archivos de ecasound en `confs/usr/share/ecasound` y los textos de terceros en `extras/` y `reserva/`.
